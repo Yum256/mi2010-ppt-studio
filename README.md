@@ -1,0 +1,15 @@
+# MI2010 PPT Studio
+
+Web ôn luyện môn **Phương pháp tính (MI2010 / MI2110 — ĐHBK Hà Nội)**, thiết kế cùng phong cách **Swiss Technical Studio** với `ET2100 DSA Studio`. Chạy hoàn toàn tĩnh (HTML/CSS/JS thuần, không cần backend, lưu tiến độ bằng `localStorage`).
+
+## Truy cập trực tuyến
+- **GitHub Pages:** https://yum256.github.io/mi2010-ppt-studio/
+
+## Nội dung ôn tập
+- **Tự luận & Giải mẫu (19 đề thi cuối kỳ — 102 bài):** Tổng hợp từ các đề `2018.1` → `2025.2` (bao gồm `2025.2 Đề 1` lời giải mẫu **FaMI Rebel Club**). Toàn bộ 102 lời giải được trình bày chi tiết từng bước (Bảng sai phân, Bảng tích S Horner, kiểm tra chéo trội, bước lặp từng `k`, giải Cramer `Δ/Δ₁/Δ₂`, `k₁..k₄, l₁..l₄`, sơ đồ khối SVG) và kiểm chứng số liệu 15 chữ số bằng `math-engine.js`.
+- **Chế độ Đề thi thử 90 phút:** Xem trọn bộ từng đề gốc kèm đồng hồ bấm giờ Start/Pause/Reset.
+- **Điền bảng thực hành (14 bài):** Điền từng ô `q`, `λ`, `M₂`, `m₁`, `Δᵏy₀`, `k₁..k₄`, `y(1.2)`… hỗ trợ cả dấu `,` thập phân lẫn phân số (`16/3`).
+- **Trắc nghiệm & Bẫy (45 câu):** Gồm 15 câu gốc **GK 2025.1 Mã 602** (câu 1 đáp án & nhiều đáp án) + 30 câu bẫy lý thuyết/tính toán cuối kỳ.
+- **Máy tính kiểm chứng trực tiếp:** Chạy offline trên trình duyệt cho PT phi tuyến, Jacobi, Newton/Lagrange + Bảng tích S, Bình phương tối thiểu (7 mô hình), Tích phân Hình thang/Simpson, Cauchy ODE (Euler hiện, Hình thang, RK4).
+- **Mẹo Casio fx-880BTG (7 mục):** Hướng dẫn bấm máy chuẩn tên phím thật của `fx-880BTG` (`HOME`, `TOOLS`, `CATALOG`, `VARIABLE`, `FUNCTION`, `Spreadsheet`, `Matrix 4×4`, `2-Variable`, `Summation ∑`).
+- **Sổ tay Lý thuyết (7 chương):** Phân tích bản chất kèm sơ đồ SVG trực quan, bẫy đi thi & bảng chốt 30 giây trước giờ thi.

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mi2010_ppt_theme');
+        if (t === 'dark' || t === 'light') {
+          document.querySelector('meta[name="color-scheme"]').content = t;
+          document.documentElement.setAttribute('data-theme', t);
+        } else {
+          var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', sys);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <title>MI2010 PPT Studio — Ôn cuối kỳ Phương pháp tính (2018–2025)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..800;1,400..700&family=Roboto+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Bỏ qua menu, vào nội dung chính</a>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">∫</div>
+        <div class="brand-text">
+          <h1>MI2010 Studio</h1>
+          <span>Phương pháp tính • HUST</span>
+        </div>
+        <button type="button" class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Đóng thanh điều hướng"></button>
+      </div>
+
+      <div class="nav-section-label">Không gian ôn luyện</div>
+      <nav class="nav-list" aria-label="Chế độ ôn luyện">
+        <button type="button" class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span class="nav-label">Tổng quan lộ trình</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="exams">
+          <span class="nav-icon" data-icon="exams"></span>
+          <span class="nav-label">Tự luận &amp; Giải mẫu</span>
+          <span class="nav-pill" id="navExamCount">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="lab">
+          <span class="nav-icon" data-icon="lab"></span>
+          <span class="nav-label">Điền bảng thực hành</span>
+          <span class="nav-pill" id="navLabCount">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="mcq">
+          <span class="nav-icon" data-icon="mcq"></span>
+          <span class="nav-label">Trắc nghiệm &amp; Bẫy</span>
+          <span class="nav-pill" id="navMcqCount">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="calc">
+          <span class="nav-icon" data-icon="calc"></span>
+          <span class="nav-label">Máy tính kiểm chứng</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="casio">
+          <span class="nav-icon" data-icon="keyboard"></span>
+          <span class="nav-label">Mẹo Casio 880</span>
+          <span class="nav-pill" id="navCasioCount">7</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="theory">
+          <span class="nav-icon" data-icon="theory"></span>
+          <span class="nav-label">Sổ tay Lý thuyết</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-stats">
+        <div class="sidebar-stats-head">
+          <span>Tiến độ tổng thể</span>
+          <strong id="sidebarProgressPct">0%</strong>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebarProgressBar">
+          <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="mini-stat-row">
+          <span>Đánh dấu ôn lại</span>
+          <strong id="sidebarBookmarkCount">0</strong>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="themeToggleBtn" aria-pressed="false" title="Chuyển chế độ Sáng/Tối">
+          <span id="themeIcon"></span>
+          <span id="themeLabel">Chế độ tối</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm danger-text" id="resetProgressBtn" title="Xóa toàn bộ tiến độ làm bài">
+          <span data-icon="trash"></span>
+          <span>Đặt lại tiến độ</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu" id="openSidebarBtn" aria-label="Mở thanh điều hướng"></button>
+          <div>
+            <h2 id="pageTitle">Tổng quan lộ trình ôn tập</h2>
+            <p id="pageSubtitle">19 đề thi cuối kỳ MI2010/MI2110 (2018.1 → 2025.2) + Giải mẫu FaMI Rebel Club</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="quick-badges">
+            <span class="chip chip-primary" id="topExamChip">Tự luận: 0/0</span>
+            <span class="chip chip-emerald" id="topLabChip">Bảng &amp; TN: 0/0</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent" tabindex="-1">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- Data & App Modules (classic script order — works via file:// and http://) -->
+  <script src="icons.js"></script>
+  <script src="math-engine.js"></script>
+  <script src="data/topics.js"></script>
+  <script src="data/exams-meta.js"></script>
+  <script src="data/theory-part1.js"></script>
+  <script src="data/theory-part2.js"></script>
+  <script src="data/problems-part1.js"></script>
+  <script src="data/problems-part2.js"></script>
+  <script src="data/problems-part3.js"></script>
+  <script src="data/drills.js"></script>
+  <script src="data/mcq-part1.js"></script>
+  <script src="data/mcq-part2.js"></script>
+  <script src="data/casio-880.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
