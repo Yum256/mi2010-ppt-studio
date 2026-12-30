@@ -198,10 +198,10 @@
     });
 
     const titles = {
-      dashboard: ['Tổng quan lộ trình ôn tập', '19 đề thi cuối kỳ MI2010/MI2110 (2018.1 → 2025.2) + Giải mẫu FaMI Rebel Club'],
-      exams: ['Tự luận & Giải mẫu Cuối kỳ', 'Xem theo từng câu (102 bài) hoặc thi thử trọn bộ 1 Đề gốc (90 phút)'],
-      lab: ['Điền bảng thực hành', 'Luyện bấm máy & điền từng ô số — chấp nhận cả dấu phẩy "," lẫn dấu chấm "."'],
-      mcq: ['Trắc nghiệm & Bẫy MI2010', '15 câu gốc GK 2025.1 (Mã 602) + 30 câu bẫy lý thuyết/tính toán cuối kỳ'],
+      dashboard: ['Tổng quan lộ trình ôn tập', '12 đề cuối kỳ (mỗi kỳ 1 đề đại diện, 2018.1 → 2025.2) + Giải mẫu FaMI Rebel Club'],
+      exams: ['Tự luận & Giải mẫu Cuối kỳ', 'Xem theo từng câu (64 bài) hoặc thi thử trọn bộ 1 Đề gốc (90 phút, 100% tự luận)'],
+      lab: ['Điền bảng thực hành', 'Luyện bấm máy & điền từng ô số — chấp nhận cả dấu "," thập phân lẫn dấu chấm "."'],
+      mcq: ['Nhẩm nhanh & Bẫy (bổ trợ)', 'Lưu ý: Đề CK 100% tự luận! Mục này gồm 15 câu GK 2025.1 + 30 câu bẫy lý thuyết để nhẩm nhanh'],
       calc: ['Máy tính kiểm chứng trực tiếp', 'Tự nhập đề bất kỳ để sinh Bảng sai phân, Bảng tích S, Jacobi, Simpson, RK4'],
       casio: ['Mẹo bấm máy Casio fx-880BTG', 'Chuẩn tên phím thật của 880 (HOME, TOOLS, CATALOG, VARIABLE, FUNCTION, Spreadsheet)'],
       theory: ['Sổ tay Lý thuyết hiểu bản chất', '7 chuyên đề trọng tâm với sơ đồ SVG & công thức chốt 30 giây trước giờ thi']
@@ -279,7 +279,7 @@
         <div class="hero-main">
           <div class="hero-eyebrow">${ic('award', 13)} MI2010 / MI2110 • Phương pháp tính — ĐHBK Hà Nội</div>
           <h3>Không gian ôn thi cuối kỳ theo chuẩn FaMI Rebel Club</h3>
-          <p>Trọn bộ <strong>${EXAMS.length} đề thi cuối kỳ gốc (${PROBLEMS.length} bài)</strong> từ 2018.1 đến 2025.2 — đã kiểm chứng số liệu 15 chữ số. Tích hợp <strong>${sampleCount} lời giải mẫu 2025.2</strong>, Bảng tích S (Horner), <strong>${DRILLS.length} bài điền bảng</strong>, <strong>${MCQS.length} câu trắc nghiệm</strong> và <strong>máy tính kiểm chứng trực tiếp</strong>.</p>
+          <p>Trọn bộ <strong>${EXAMS.length} đề thi cuối kỳ (mỗi kỳ 1 đề đại diện, ${PROBLEMS.length} bài)</strong> từ 2018.1 đến 2025.2 — đủ mọi dạng bài (Newton tiến/lùi, Lagrange, Jacobi 3×3/4×4, bẫy y&lt;0, Simpson, Euler ẩn/hình thang, RK4). Kèm <strong>${sampleCount} lời giải mẫu 2025.2</strong>, <strong>${DRILLS.length} bài điền bảng</strong>, <strong>mẹo Casio fx-880BTG</strong> và <strong>máy tính kiểm chứng</strong>.</p>
           <div class="hero-actions">
             <button type="button" class="btn hero-btn-solid" id="dashGoSample">${ic('exams', 16)} Xem đề mẫu 2025.2</button>
             <button type="button" class="btn hero-btn" id="dashGoPaper">${ic('clock', 16)} Thi thử 90 phút</button>
@@ -312,9 +312,9 @@
           <div class="stat-sub">Jacobi, Newton, Simpson, RK4</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card-top"><span class="stat-title">Trắc nghiệm &amp; Bẫy</span><span class="stat-icon-well success">${ic('mcq', 17)}</span></div>
+          <div class="stat-card-top"><span class="stat-title">Nhẩm nhanh &amp; Bẫy</span><span class="stat-icon-well success">${ic('mcq', 17)}</span></div>
           <div class="stat-value">${s.mcqCorrect} <span class="stat-denom">/ ${MCQS.length}</span></div>
-          <div class="stat-sub">Đã làm ${s.mcqDone} câu (GK 2025.1 + CK)</div>
+          <div class="stat-sub">Bổ trợ: GK 2025.1 + bẫy CK</div>
         </div>
         <div class="stat-card">
           <div class="stat-card-top"><span class="stat-title">Đánh dấu ôn lại</span><span class="stat-icon-well warn">${ic('star', 17)}</span></div>
@@ -325,7 +325,7 @@
 
       <section class="card">
         <div class="section-header" style="margin:0 0 14px">
-          <h3>Tần suất ra đề cuối kỳ (19 đề gốc 2018.1 → 2025.2)</h3>
+          <h3>Tần suất ra đề cuối kỳ (12 đề đại diện, 2018.1 → 2025.2)</h3>
           <span>Ưu tiên ôn từ trên xuống để ăn chắc 8+</span>
         </div>
         <div class="freq-grid">${freqRows}</div>
@@ -810,6 +810,7 @@
     }).join('');
 
     el.innerHTML = toolbar + `
+      <div class="callout info" style="margin-top:0"><span class="callout-icon">${ic('lightbulb', 16)}</span><div><strong>Lưu ý:</strong> Đề thi cuối kỳ MI2010 là <strong>100% tự luận</strong>. Mục này chỉ dùng để nhẩm nhanh công thức và tránh bẫy (gồm 15 câu <strong>Giữa kỳ 2025.1 Mã 602</strong> + 30 câu bẫy lý thuyết/tính toán rút ra từ 12 đề cuối kỳ).</div></div>
       <div class="mcq-layout">
         <div class="card">
           <div class="deck-progress-strip" aria-hidden="true"><div class="deck-progress-fill" style="width:${deckPct}%"></div></div>

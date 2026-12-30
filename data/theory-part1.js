@@ -180,7 +180,7 @@ window.PPT_THEORY_DEEP['linear'] = {
 };
 
 window.PPT_THEORY_DEEP['interp'] = {
-  essence: `<p>Xuất hiện ở <strong>19/19 đề thi cuối kỳ!</strong> Cho trước <code>n+1</code> cặp điểm chính xác <code>(xᵢ, yᵢ)</code>, tồn tại <strong>duy nhất</strong> một đa thức bậc ≤ <code>n</code> đi qua tất cả các điểm đó. Dù viết bằng Lagrange, Newton tiến hay Newton lùi thì <strong>rút gọn về chính tắc đều ra CÙNG MỘT đa thức</strong> — khác nhau chỉ ở cách tính cho nhanh!</p>`,
+  essence: `<p>Xuất hiện ở <strong>12/12 đề thi cuối kỳ!</strong> Cho trước <code>n+1</code> cặp điểm chính xác <code>(xᵢ, yᵢ)</code>, tồn tại <strong>duy nhất</strong> một đa thức bậc ≤ <code>n</code> đi qua tất cả các điểm đó. Dù viết bằng Lagrange, Newton tiến hay Newton lùi thì <strong>rút gọn về chính tắc đều ra CÙNG MỘT đa thức</strong> — khác nhau chỉ ở cách tính cho nhanh!</p>`,
   mechanics: `${SVG_HORNER_TABLE}
     <h4>1. Chọn công thức nào cho từng bài?</h4>
     <ul>

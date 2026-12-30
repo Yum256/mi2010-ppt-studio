@@ -72,7 +72,7 @@ window.PPT_CASIO_880 = [
   {
     id: 'c880-interp',
     topic: 'interp',
-    badge: 'Xuất hiện 19/19 đề',
+    badge: 'Xuất hiện 12/12 đề',
     title: 'Bảng sai phân, Kiểm tra Bảng tích S & Đạo hàm P′(t)/h',
     summary: 'Lập bảng sai phân bằng Spreadsheet tránh sai dấu âm 100%, và dùng f(x) vs g(x) kiểm tra chéo Bảng tích S trong 5 giây!',
     lcdPreview: 'Spreadsheet (h = 0.5):\nA1:A7 = 0, 0.811, 1.386, ...\nB2: =A2-A1  (Fill B2:B7 -> SP1)\nC3: =B3-B2  (Fill C3:C7 -> SP2)\nD4: =C4-C3  (Fill D4:D7 -> SP3)\nE5: =D5-D4  (Fill E5:E7 -> SP4)',
