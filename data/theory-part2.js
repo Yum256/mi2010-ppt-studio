@@ -495,65 +495,182 @@ window.PPT_THEORY_DEEP['linear'] = {
   summaryHtml: `<p><strong>Quy trình 5 bước Jacobi ăn trọn 2đ:</strong> (1) Viết đủ từng bất đẳng thức kiểm tra chéo trội hàng/cột → (2) Chọn chéo trội hàng (ưu tiên) → ghi rõ <code>T, B = I − TA, d = Tb, q, λ</code> (soát kỹ dấu hàng có <code>aᵢᵢ &lt; 0</code>!) → (3) Viết công thức hậu nghiệm <code>(*)</code> → (4) Bấm <strong>Casio 880 Matrix 4×4</strong> tính <code>x₁, x₂, …</code> và <code>MatAns − x_cũ</code>, ghi đủ từng thành phần vào bảng → (5) Nếu hỏi <code>n</code>, thế <code>‖x₁ − x₀‖</code> vào tiên nghiệm và làm tròn <strong>LÊN</strong>!</p>`
 };
 
-// ---------- SVG CHƯƠNG 4: NỘI SUY & ĐẠO HÀM SỐ ----------
+// ---------- SVG CHƯƠNG 4: NỘI SUY & ĐẠO HÀM SỐ (8 sơ đồ quy trình trực quan) ----------
+const SVG_INTERP_DECISION = `
+<div class="svg-box">
+<svg viewBox="0 0 680 236" width="680" height="236" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Sơ đồ quyết định chọn đúng công thức nội suy hoặc đạo hàm số trong 10 giây khi đọc đề thi">
+  <defs><marker id="inArr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#1d4ed8"/></marker></defs>
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Bản đồ 10 giây: Đọc đề bài Chương 4 → Chọn đúng công thức ngay không bị rối!</text>
+
+  <!-- Root -->
+  <rect x="210" y="34" width="260" height="34" rx="8" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="340" y="55" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">Nhìn khoảng cách các mốc x₀, x₁, …, xₙ</text>
+
+  <!-- Branch arrows from root -->
+  <path d="M 270 68 L 270 84 L 122 84 L 122 98" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#inArr1)"/>
+  <path d="M 340 68 L 340 98" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#inArr1)"/>
+  <path d="M 410 68 L 410 84 L 558 84 L 558 98" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#inArr1)"/>
+
+  <!-- Col 1: Non-uniform -->
+  <rect x="18" y="102" width="206" height="122" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="121" y="121" font-size="10.8" font-weight="800" fill="#b45309" text-anchor="middle">1. Mốc KHÔNG cách đều</text>
+  <text x="121" y="136" font-size="9.2" fill="#64748b" text-anchor="middle">(VD: 1.5, 1.8, 2.2, 2.4, 2.7)</text>
+  <rect x="28" y="146" width="186" height="30" rx="6" fill="#fff" stroke="#fde68a"/>
+  <text x="121" y="160" font-size="9.6" font-weight="800" fill="#0f172a" text-anchor="middle">Ít mốc (3–4) → Lagrange</text>
+  <text x="121" y="172" font-size="8.6" fill="#475569" text-anchor="middle">Dựng công tắc l₀, l₁, l₂ (dễ tính)</text>
+  <rect x="28" y="182" width="186" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="121" y="196" font-size="9.6" font-weight="800" fill="#b45309" text-anchor="middle">Nhiều mốc → Newton TSP</text>
+  <text x="121" y="209" font-size="8.6" fill="#78350f" text-anchor="middle">Lập Bảng tỷ sai phân + Bảng tích S</text>
+
+  <!-- Col 2: Uniform -->
+  <rect x="237" y="102" width="206" height="122" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="340" y="121" font-size="10.8" font-weight="800" fill="#1e3a8a" text-anchor="middle">2. Mốc CÁCH ĐỀU (h đều)</text>
+  <text x="340" y="136" font-size="9.2" fill="#64748b" text-anchor="middle">(Chiếm ~85% đề thi CK!)</text>
+  <rect x="247" y="146" width="186" height="30" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="340" y="160" font-size="9.6" font-weight="800" fill="#1e3a8a" text-anchor="middle">Gần đầu x₀ → Newton TIẾN</text>
+  <text x="340" y="172" font-size="8.6" fill="#1e40af" text-anchor="middle">t = (x−x₀)/h • lấy đường chéo SP</text>
+  <rect x="247" y="182" width="186" height="32" rx="6" fill="#d1fae5" stroke="#34d399"/>
+  <text x="340" y="196" font-size="9.6" font-weight="800" fill="#065f46" text-anchor="middle">Gần cuối xₙ → Newton LÙI</text>
+  <text x="340" y="209" font-size="8.6" fill="#065f46" text-anchor="middle">t = (x−xₙ)/h &lt; 0 • lấy hàng cuối SP</text>
+
+  <!-- Col 3: Derivative -->
+  <rect x="456" y="102" width="206" height="122" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="559" y="121" font-size="10.8" font-weight="800" fill="#065f46" text-anchor="middle">3. Đề hỏi đạo hàm y′(x*)</text>
+  <text x="559" y="136" font-size="9.2" fill="#64748b" text-anchor="middle">(Xem x* có trùng mốc hay không!)</text>
+  <rect x="466" y="146" width="186" height="30" rx="6" fill="#fff" stroke="#a7f3d0"/>
+  <text x="559" y="160" font-size="9.6" font-weight="800" fill="#065f46" text-anchor="middle">x* LÀ MỐC → 3 điểm / Trung tâm</text>
+  <text x="559" y="172" font-size="8.6" fill="#475569" text-anchor="middle">Đầu: (−3,4,−1) • Giữa: (−1,0,1) ÷ 2h</text>
+  <rect x="466" y="182" width="186" height="32" rx="6" fill="#d1fae5" stroke="#047857"/>
+  <text x="559" y="196" font-size="9.6" font-weight="800" fill="#065f46" text-anchor="middle">x* GIỮA MỐC → Từ Newton</text>
+  <text x="559" y="209" font-size="8.6" fill="#065f46" text-anchor="middle">Đạo hàm P(t) rồi NHỚ CHIA CHO h!</text>
+</svg>
+</div>`;
+
+const SVG_LAGRANGE_BASIS = `
+<div class="svg-box">
+<svg viewBox="0 0 680 228" width="680" height="228" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Đồ thị 3 đa thức cơ bản Lagrange l₀(x), l₁(x), l₂(x) hoạt động như 3 công tắc bật 1 tại đúng mốc của nó và tắt 0 tại mọi mốc khác">
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Ý tưởng thiên tài của Lagrange: Dựng các "công tắc" lᵢ(x) bật = 1 tại xᵢ và tắt = 0 tại xⱼ khác</text>
+
+  <!-- Left panel: Plotted curves on [2, 4] for nodes 2, 2.75, 4 -->
+  <rect x="18" y="34" width="314" height="182" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <!-- y=1 dashed ref -->
+  <line x1="36" y1="56" x2="314" y2="56" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="32" y="60" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">1</text>
+  <!-- y=0 axis -->
+  <line x1="36" y1="148" x2="314" y2="148" stroke="#64748b" stroke-width="1.4"/>
+  <text x="32" y="152" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">0</text>
+  <!-- vertical node guides -->
+  <line x1="42" y1="50" x2="42" y2="180" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <line x1="139.5" y1="50" x2="139.5" y2="180" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <line x1="302" y1="50" x2="302" y2="180" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+
+  <!-- Exact computed polylines for l0, l1, l2 -->
+  <polyline points="42,56 55,72.3 68,87.3 81,101.1 94,113.7 107,125 120,135.1 133,144 146,151.7 159,158.1 172,163.3 185,167.3 198,170.1 211,171.6 224,171.9 237,171 250,168.9 263,165.5 276,160.9 289,155.1 302,148" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+  <polyline points="42,148 55,129.4 68,112.7 81,98 94,85.2 107,74.4 120,65.6 133,58.7 146,53.8 159,50.8 172,49.9 185,50.8 198,53.8 211,58.7 224,65.6 237,74.4 250,85.2 263,98 276,112.7 289,129.4 302,148" fill="none" stroke="#047857" stroke-width="2.2"/>
+  <polyline points="42,148 55,150.4 68,152 81,153 94,153.2 107,152.6 120,151.3 133,149.3 146,146.5 159,143 172,138.8 185,133.8 198,128.1 211,121.7 224,114.5 237,106.6 250,98 263,88.6 276,78.4 289,67.6 302,56" fill="none" stroke="#d97706" stroke-width="2.2"/>
+
+  <!-- Highlight 1 and 0 dots -->
+  <circle cx="42" cy="56" r="4.5" fill="#1d4ed8"/>
+  <circle cx="139.5" cy="56" r="4.5" fill="#047857"/>
+  <circle cx="302" cy="56" r="4.5" fill="#d97706"/>
+  <circle cx="42" cy="148" r="3" fill="#475569"/>
+  <circle cx="139.5" cy="148" r="3" fill="#475569"/>
+  <circle cx="302" cy="148" r="3" fill="#475569"/>
+
+  <!-- Curve labels -->
+  <text x="64" y="72" font-size="10.2" font-weight="800" fill="#1d4ed8">l₀(x)</text>
+  <text x="172" y="45" font-size="10.2" font-weight="800" fill="#047857" text-anchor="middle">l₁(x)</text>
+  <text x="278" y="72" font-size="10.2" font-weight="800" fill="#b45309" text-anchor="end">l₂(x)</text>
+
+  <!-- Node X labels -->
+  <g font-family="'Roboto Mono',monospace" font-size="9.6" font-weight="700" text-anchor="middle" fill="#334155">
+    <text x="48" y="196">x₀=2</text>
+    <text x="140" y="196">x₁=2.75</text>
+    <text x="298" y="196">x₂=4</text>
+  </g>
+  <text x="175" y="210" font-size="9.1" fill="#64748b" text-anchor="middle">Tại x=x₀: L(x₀)=y₀·1+y₁·0+y₂·0 = y₀ ✓</text>
+
+  <!-- Right panel: How to write l_i(x) in 3 seconds -->
+  <rect x="348" y="34" width="314" height="182" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="505" y="54" font-size="11.2" font-weight="800" fill="#1e3a8a" text-anchor="middle">Cách viết lᵢ(x) KHÔNG CẦN HỌC THUỘC</text>
+
+  <rect x="362" y="64" width="286" height="44" rx="7" fill="#fff" stroke="#93c5fd"/>
+  <text x="505" y="81" font-size="9.8" font-weight="800" fill="#1d4ed8" text-anchor="middle">• TỬ SỐ: Nhân tất cả (x − xⱼ) TRỪ (x − xᵢ)!</text>
+  <text x="505" y="98" font-size="9.8" font-weight="800" fill="#047857" text-anchor="middle">• MẪU SỐ: Copy y hệt tử, thay chữ x → xᵢ!</text>
+
+  <text x="505" y="126" font-size="10.2" font-weight="800" fill="#334155" text-anchor="middle">Áp dụng cho CK 2021.2 C1 (x = 2, 2.75, 4):</text>
+  <g font-family="'Roboto Mono',monospace" font-size="9.5" fill="#0f172a">
+    <text x="364" y="146"><tspan fill="#1d4ed8" font-weight="800">l₀(x)</tspan> = (x−2.75)(x−4) / [(2−2.75)(2−4)]</text>
+    <text x="364" y="166"><tspan fill="#047857" font-weight="800">l₁(x)</tspan> = (x−2)(x−4) / [(2.75−2)(2.75−4)]</text>
+    <text x="364" y="186"><tspan fill="#b45309" font-weight="800">l₂(x)</tspan> = (x−2)(x−2.75) / [(4−2)(4−2.75)]</text>
+  </g>
+  <text x="505" y="206" font-size="9.6" font-weight="800" fill="#1e3a8a" text-anchor="middle">⇒ L(x) = y₀·l₀(x) + y₁·l₁(x) + y₂·l₂(x)</text>
+</svg>
+</div>`;
+
 const SVG_DIFF_TRIANGLE = `
 <div class="svg-box">
-<svg viewBox="0 0 680 212" width="680" height="212" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Bảng sai phân hạ tam giác chỉ rõ đường chéo Newton tiến và hàng cuối Newton lùi">
-  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Đọc đúng vị trí hệ số trên Bảng sai phân: Tiến = CHÉO CHÍNH • Lùi = HÀNG CUỐI</text>
+<svg viewBox="0 0 680 226" width="680" height="226" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Bảng sai phân hạ tam giác có mũi tên phép trừ rõ ràng và chỉ rõ đường chéo Newton tiến cùng hàng cuối Newton lùi">
+  <defs><marker id="inArr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#b45309"/></marker></defs>
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Cách lập Bảng sai phân: Mỗi ô = (ô ngay trái) − (ô chéo trên-trái) • Tiến = CHÉO • Lùi = HÀNG CUỐI</text>
 
   <!-- Headers -->
   <g font-family="'Roboto Mono',monospace" font-size="11" font-weight="800" text-anchor="middle" fill="#334155">
-    <rect x="65" y="34" width="68" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="99" y="50">xₖ</text>
-    <rect x="137" y="34" width="76" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="175" y="50">yₖ</text>
-    <rect x="217" y="34" width="76" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="255" y="50">SP1</text>
-    <rect x="297" y="34" width="76" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="335" y="50">SP2</text>
-    <rect x="377" y="34" width="76" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="415" y="50">SP3</text>
+    <rect x="26" y="34" width="54" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="53" y="50">xₖ</text>
+    <rect x="86" y="34" width="76" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="124" y="50">yₖ</text>
+    <rect x="172" y="34" width="78" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="211" y="50">SP1 (Δ)</text>
+    <rect x="260" y="34" width="78" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="299" y="50">SP2 (Δ²)</text>
+    <rect x="348" y="34" width="78" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="387" y="50">SP3 (Δ³)</text>
   </g>
 
-  <!-- Rows (4 nodes from 2024.1 D1 example: [0,1,2,3], [0.1,0.9,2.1,3.2]) -->
+  <!-- Rows (CK 2024.1 D1 C3: [0,1,2,3], [0.1,0.9,2.1,3.2]) -->
   <g font-family="'Roboto Mono',monospace" font-size="11" text-anchor="middle">
     <!-- Row 0 -->
-    <rect x="65" y="62" width="68" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="99" y="80" font-weight="700">0</text>
-    <rect x="137" y="62" width="76" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="175" y="80" font-weight="800" fill="#1e3a8a">0.1</text>
+    <rect x="26" y="64" width="54" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="53" y="82" font-weight="700">0</text>
+    <rect x="86" y="64" width="76" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="124" y="82" font-weight="800" fill="#1e3a8a">0.1</text>
 
     <!-- Row 1 -->
-    <rect x="65" y="94" width="68" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="99" y="112" font-weight="700">1</text>
-    <rect x="137" y="94" width="76" height="28" rx="4" fill="#ffffff" stroke="#dce5f0"/><text x="175" y="112">0.9</text>
-    <rect x="217" y="94" width="76" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="255" y="112" font-weight="800" fill="#1e3a8a">0.8</text>
+    <rect x="26" y="98" width="54" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="53" y="116" font-weight="700">1</text>
+    <rect x="86" y="98" width="76" height="28" rx="4" fill="#ffffff" stroke="#dce5f0"/><text x="124" y="116">0.9</text>
+    <rect x="172" y="98" width="78" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="211" y="116" font-weight="800" fill="#1e3a8a">0.8</text>
 
     <!-- Row 2 -->
-    <rect x="65" y="126" width="68" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="99" y="144" font-weight="700">2</text>
-    <rect x="137" y="126" width="76" height="28" rx="4" fill="#ffffff" stroke="#dce5f0"/><text x="175" y="144">2.1</text>
-    <rect x="217" y="126" width="76" height="28" rx="4" fill="#ffffff" stroke="#dce5f0"/><text x="255" y="144">1.2</text>
-    <rect x="297" y="126" width="76" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="335" y="144" font-weight="800" fill="#1e3a8a">0.4</text>
+    <rect x="26" y="132" width="54" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="53" y="150" font-weight="700">2</text>
+    <rect x="86" y="132" width="76" height="28" rx="4" fill="#ffffff" stroke="#dce5f0"/><text x="124" y="150">2.1</text>
+    <rect x="172" y="132" width="78" height="28" rx="4" fill="#ffffff" stroke="#dce5f0"/><text x="211" y="150">1.2</text>
+    <rect x="260" y="132" width="78" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="299" y="150" font-weight="800" fill="#1e3a8a">0.4</text>
 
-    <!-- Row 3 (bottom = backward!) -->
-    <rect x="65" y="158" width="68" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="99" y="176" font-weight="700">3</text>
-    <rect x="137" y="158" width="76" height="28" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="2"/><text x="175" y="176" font-weight="800" fill="#065f46">3.2</text>
-    <rect x="217" y="158" width="76" height="28" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="2"/><text x="255" y="176" font-weight="800" fill="#065f46">1.1</text>
-    <rect x="297" y="158" width="76" height="28" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="2"/><text x="335" y="176" font-weight="800" fill="#065f46">−0.1</text>
-    <rect x="377" y="158" width="76" height="28" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/><text x="415" y="176" font-weight="800" fill="#b45309">−0.5</text>
+    <!-- Row 3 -->
+    <rect x="26" y="166" width="54" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="53" y="184" font-weight="700">3</text>
+    <rect x="86" y="166" width="76" height="28" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="2"/><text x="124" y="184" font-weight="800" fill="#065f46">3.2</text>
+    <rect x="172" y="166" width="78" height="28" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="2"/><text x="211" y="184" font-weight="800" fill="#065f46">1.1</text>
+    <rect x="260" y="166" width="78" height="28" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="2"/><text x="299" y="184" font-weight="800" fill="#065f46">−0.1</text>
+    <rect x="348" y="166" width="78" height="28" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/><text x="387" y="184" font-weight="800" fill="#b45309">−0.5</text>
   </g>
 
+  <!-- Subtraction visual arrows showing 1.2 - 0.8 = 0.4 -->
+  <line x1="250" y1="115" x2="258" y2="136" stroke="#b45309" stroke-width="1.6" marker-end="url(#inArr2)"/>
+  <line x1="250" y1="146" x2="258" y2="146" stroke="#b45309" stroke-width="1.6" marker-end="url(#inArr2)"/>
+
   <!-- Right legend cards -->
-  <rect x="476" y="42" width="184" height="66" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-  <text x="568" y="61" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">Newton TIẾN (từ x₀ = 0)</text>
-  <text x="568" y="79" font-size="10.2" font-family="'Roboto Mono',monospace" fill="#0f172a" text-anchor="middle">Δᵏy₀: 0.1, 0.8, 0.4, −0.5</text>
-  <text x="568" y="96" font-size="9.5" fill="#475569" text-anchor="middle">Ô xanh + vàng (đường chéo)</text>
+  <rect x="446" y="38" width="216" height="72" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="554" y="57" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">Newton TIẾN (từ x₀ = 0)</text>
+  <text x="554" y="75" font-size="10.2" font-family="'Roboto Mono',monospace" fill="#0f172a" text-anchor="middle">Δᵏy₀: 0.1, 0.8, 0.4, −0.5</text>
+  <text x="554" y="94" font-size="9.3" fill="#475569" text-anchor="middle">Lấy ĐƯỜNG CHÉO (ô xanh + vàng)</text>
 
-  <rect x="476" y="120" width="184" height="66" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-  <text x="568" y="139" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">Newton LÙI (từ x₃ = 3)</text>
-  <text x="568" y="157" font-size="10.2" font-family="'Roboto Mono',monospace" fill="#0f172a" text-anchor="middle">∇ᵏy₃: 3.2, 1.1, −0.1, −0.5</text>
-  <text x="568" y="174" font-size="9.5" fill="#475569" text-anchor="middle">Ô lục + vàng (hàng cuối)</text>
+  <rect x="446" y="122" width="216" height="72" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="554" y="141" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">Newton LÙI (từ x₃ = 3)</text>
+  <text x="554" y="159" font-size="10.2" font-family="'Roboto Mono',monospace" fill="#0f172a" text-anchor="middle">∇ᵏy₃: 3.2, 1.1, −0.1, −0.5</text>
+  <text x="554" y="178" font-size="9.3" fill="#475569" text-anchor="middle">Lấy HÀNG CUỐI (ô lục + vàng)</text>
 
-  <text x="260" y="204" font-size="10" fill="#475569" text-anchor="middle">Mỗi ô = (ô ngay trái) − (ô chéo trên-trái). Ví dụ: 0.4 = 1.2 − 0.8;  −0.5 = −0.1 − 0.4.</text>
+  <text x="340" y="216" font-size="9.9" fill="#475569" text-anchor="middle">Kiểm tra mũi tên cam: 0.4 = 1.2 − 0.8 (ô dưới trừ ô trên!). Tương tự: −0.1 = 1.1 − 1.2;  −0.5 = (−0.1) − 0.4.</text>
 </svg>
 </div>`;
 
 const SVG_HORNER_TABLE = `
 <div class="svg-box">
 <svg viewBox="0 0 680 198" width="680" height="198" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Quy tắc tính Bảng tích S chuẩn FaMI Rebel Club">
-  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Quy tắc tính nhanh Bảng tích S (Horner) — Nhân thêm nhân tử (t − aₙ)</text>
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Bước A — Quy tắc điền từng ô Bảng tích S (Horner) khi nhân thêm (t − aₙ)</text>
   <rect x="116" y="46" width="96" height="38" rx="6" fill="#f1f5f9" stroke="#64748b"/>
   <text x="164" y="69" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle" font-family="'Roboto Mono',monospace">s(n−1, k)</text>
   <rect x="262" y="46" width="112" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
@@ -574,121 +691,378 @@ const SVG_HORNER_TABLE = `
   <text x="530" y="116" font-size="10.2" fill="#475569" text-anchor="middle">• Newton tiến: aₙ = 0, 1, 2, 3, …</text>
   <text x="530" y="134" font-size="10.2" fill="#475569" text-anchor="middle">• Newton lùi:  aₙ = 0, −1, −2, −3, …</text>
   <text x="530" y="152" font-size="10.2" fill="#b45309" font-weight="700" text-anchor="middle">• Mốc bất kỳ:  aₙ = x₀, x₁, x₂, …</text>
-  <text x="200" y="178" font-size="10.3" fill="#475569" text-anchor="middle">Ví dụ nhân (t − 1) vào [1, 0]: ô t² = 1 − 1·0 = 1; ô t¹ = 0 − 1·1 = −1; ô 1 = 0 ⇒ t² − t!</text>
+  <text x="200" y="178" font-size="10.1" fill="#475569" text-anchor="middle">VD nhân (t − 1) vào [1, 0]: ô t² = 1 − 1·0 = 1; ô t¹ = 0 − 1·1 = −1; ô 1 = 0 ⇒ t² − t!</text>
+</svg>
+</div>`;
+
+const SVG_DTS_DOT_PRODUCT = `
+<div class="svg-box">
+<svg viewBox="0 0 680 232" width="680" height="232" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Minh họa trực quan phép nhân véc-tơ hệ số D với từng cột của Bảng tích S để thu được đa thức chính tắc P(t)">
+  <defs><marker id="inArr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#047857"/></marker></defs>
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Bước B — Hiểu ngay phép nhân Dᵀ · S: Nhân cột D với TỪNG CỘT của S rồi cộng dọc!</text>
+
+  <!-- Left: Vector D -->
+  <text x="96" y="42" font-size="10.5" font-weight="800" fill="#b45309" text-anchor="middle">Cột D = Δᵏy₀ / k!</text>
+  <g transform="translate(24,50)" font-family="'Roboto Mono',monospace" font-size="10.2" text-anchor="middle">
+    <rect x="0" y="0" width="144" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="72" y="16" font-weight="700" fill="#92400e">0.1 / 0! = 0.1</text>
+    <rect x="0" y="28" width="144" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="72" y="44" font-weight="700" fill="#92400e">0.8 / 1! = 0.8</text>
+    <rect x="0" y="56" width="144" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="72" y="72" font-weight="700" fill="#92400e">0.4 / 2! = 0.2</text>
+    <rect x="0" y="84" width="144" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="72" y="100" font-weight="700" fill="#92400e">−0.5/3! = −0.0833</text>
+  </g>
+
+  <text x="184" y="108" font-size="18" font-weight="800" fill="#1d4ed8" text-anchor="middle">×</text>
+
+  <!-- Center: S Matrix (4 cols: t^3, t^2, t, 1) -->
+  <g transform="translate(202,32)" font-family="'Roboto Mono',monospace" font-size="10.5" text-anchor="middle">
+    <text x="48" y="10" font-weight="800" fill="#1e3a8a">cột t³</text>
+    <text x="148" y="10" font-weight="800" fill="#1e3a8a">cột t²</text>
+    <text x="248" y="10" font-weight="800" fill="#1e3a8a">cột t¹</text>
+    <text x="348" y="10" font-weight="800" fill="#1e3a8a">cột 1</text>
+
+    <!-- Row 0 (1) -->
+    <rect x="4" y="18" width="88" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="48" y="34" fill="#94a3b8">0</text>
+    <rect x="104" y="18" width="88" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="148" y="34" fill="#94a3b8">0</text>
+    <rect x="204" y="18" width="88" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="248" y="34" fill="#94a3b8">0</text>
+    <rect x="304" y="18" width="88" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="348" y="34" font-weight="800" fill="#1e3a8a">1</text>
+
+    <!-- Row 1 (t) -->
+    <rect x="4" y="46" width="88" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="48" y="62" fill="#94a3b8">0</text>
+    <rect x="104" y="46" width="88" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="148" y="62" fill="#94a3b8">0</text>
+    <rect x="204" y="46" width="88" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="248" y="62" font-weight="800" fill="#1e3a8a">1</text>
+    <rect x="304" y="46" width="88" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="348" y="62" fill="#94a3b8">0</text>
+
+    <!-- Row 2 (t^2 - t) -->
+    <rect x="4" y="74" width="88" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="48" y="90" fill="#94a3b8">0</text>
+    <rect x="104" y="74" width="88" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="148" y="90" font-weight="800" fill="#1e3a8a">1</text>
+    <rect x="204" y="74" width="88" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="248" y="90" font-weight="800" fill="#1e3a8a">−1</text>
+    <rect x="304" y="74" width="88" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="348" y="90" fill="#94a3b8">0</text>
+
+    <!-- Row 3 (t^3 - 3t^2 + 2t) -->
+    <rect x="4" y="102" width="88" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="48" y="118" font-weight="800" fill="#1e3a8a">1</text>
+    <rect x="104" y="102" width="88" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="148" y="118" font-weight="800" fill="#1e3a8a">−3</text>
+    <rect x="204" y="102" width="88" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="248" y="118" font-weight="800" fill="#1e3a8a">2</text>
+    <rect x="304" y="102" width="88" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="348" y="118" fill="#94a3b8">0</text>
+
+    <!-- Down arrows -->
+    <line x1="48" y1="128" x2="48" y2="146" stroke="#047857" stroke-width="1.8" marker-end="url(#inArr3)"/>
+    <line x1="148" y1="128" x2="148" y2="146" stroke="#047857" stroke-width="1.8" marker-end="url(#inArr3)"/>
+    <line x1="248" y1="128" x2="248" y2="146" stroke="#047857" stroke-width="1.8" marker-end="url(#inArr3)"/>
+    <line x1="348" y1="128" x2="348" y2="146" stroke="#047857" stroke-width="1.8" marker-end="url(#inArr3)"/>
+
+    <!-- Final coefficients -->
+    <rect x="4" y="150" width="88" height="36" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="1.6"/>
+    <text x="48" y="165" font-size="9.5" font-weight="800" fill="#065f46">−0.0833·t³</text>
+    <text x="48" y="179" font-size="8.2" fill="#065f46">(−0.0833·1)</text>
+
+    <rect x="104" y="150" width="88" height="36" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="1.6"/>
+    <text x="148" y="165" font-size="9.5" font-weight="800" fill="#065f46">+ 0.45·t²</text>
+    <text x="148" y="179" font-size="8.2" fill="#065f46">(0.2 + 0.25)</text>
+
+    <rect x="204" y="150" width="88" height="36" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="1.6"/>
+    <text x="248" y="165" font-size="9.5" font-weight="800" fill="#065f46">+ 0.4333·t</text>
+    <text x="248" y="179" font-size="8.2" fill="#065f46">(0.8−0.2−0.167)</text>
+
+    <rect x="304" y="150" width="88" height="36" rx="6" fill="#d1fae5" stroke="#047857" stroke-width="1.6"/>
+    <text x="348" y="165" font-size="9.5" font-weight="800" fill="#065f46">+ 0.1</text>
+    <text x="348" y="179" font-size="8.2" fill="#065f46">(0.1·1)</text>
+  </g>
+
+  <text x="96" y="198" font-size="9.2" fill="#475569" text-anchor="middle">Từng hàng D nhân</text>
+  <text x="96" y="211" font-size="9.2" fill="#475569" text-anchor="middle">hàng tương ứng của S</text>
+</svg>
+</div>`;
+
+const SVG_TSP_TABLE = `
+<div class="svg-box">
+<svg viewBox="0 0 680 232" width="680" height="232" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Bảng tỷ sai phân (TSP) cho mốc không cách đều của CK 2020.1 chỉ rõ mẫu số x_{i+k} - x_i theo độ dài nhịp">
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Bảng Tỷ sai phân (TSP — mốc KHÔNG cách đều): Bí quyết nhìn đúng mẫu số xᵢ₊ₖ − xᵢ!</text>
+
+  <!-- Span brackets on left showing denominator jump! -->
+  <g font-family="'Roboto Mono',monospace" font-size="9.2" font-weight="800">
+    <!-- TSP3 bracket: x0 (y=78) to x3 (y=180) -->
+    <path d="M 38 78 L 24 78 L 24 180 L 38 180" fill="none" stroke="#b45309" stroke-width="1.8"/>
+    <text x="18" y="132" fill="#b45309" text-anchor="middle" transform="rotate(-90 18 132)">x₃−x₀ = 0.9</text>
+    <!-- TSP2 bracket: x0 (y=78) to x2 (y=146) -->
+    <path d="M 62 78 L 50 78 L 50 146 L 62 146" fill="none" stroke="#047857" stroke-width="1.8"/>
+    <text x="45" y="114" fill="#047857" text-anchor="middle" transform="rotate(-90 45 114)">0.7</text>
+  </g>
+
+  <!-- Table headers -->
+  <g font-family="'Roboto Mono',monospace" font-size="10.5" font-weight="800" text-anchor="middle" fill="#334155">
+    <rect x="68" y="34" width="54" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="95" y="50">xᵢ</text>
+    <rect x="128" y="34" width="68" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="162" y="50">yᵢ</text>
+    <rect x="202" y="34" width="84" height="24" rx="4" fill="#eff4fa" stroke="#c4d1e2"/><text x="244" y="50">TSP1 (nhảy 1)</text>
+    <rect x="292" y="34" width="94" height="24" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/><text x="339" y="50" fill="#065f46">TSP2 (nhảy 2)</text>
+    <rect x="392" y="34" width="94" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="439" y="50" fill="#b45309">TSP3 (nhảy 3)</text>
+  </g>
+
+  <!-- Rows: CK 2020.1 D1 C2 first 4 nodes -->
+  <g font-family="'Roboto Mono',monospace" font-size="10.5" text-anchor="middle">
+    <!-- Row 0 -->
+    <rect x="68" y="64" width="54" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="95" y="82" font-weight="700">1.5</text>
+    <rect x="128" y="64" width="68" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="162" y="82" font-weight="800" fill="#1e3a8a">15.93</text>
+
+    <!-- Row 1 -->
+    <rect x="68" y="98" width="54" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="95" y="116" font-weight="700">1.8</text>
+    <rect x="128" y="98" width="68" height="28" rx="4" fill="#fff" stroke="#dce5f0"/><text x="162" y="116">16.17</text>
+    <rect x="202" y="98" width="84" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="244" y="116" font-weight="800" fill="#1e3a8a">0.8000</text>
+
+    <!-- Row 2 -->
+    <rect x="68" y="132" width="54" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="95" y="150" font-weight="700">2.2</text>
+    <rect x="128" y="132" width="68" height="28" rx="4" fill="#fff" stroke="#dce5f0"/><text x="162" y="150">16.53</text>
+    <rect x="202" y="132" width="84" height="28" rx="4" fill="#fff" stroke="#dce5f0"/><text x="244" y="150">0.9000</text>
+    <rect x="292" y="132" width="94" height="28" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="2"/><text x="339" y="150" font-weight="800" fill="#065f46">0.1429</text>
+
+    <!-- Row 3 -->
+    <rect x="68" y="166" width="54" height="28" rx="4" fill="#f8fafc" stroke="#dce5f0"/><text x="95" y="184" font-weight="700">2.4</text>
+    <rect x="128" y="166" width="68" height="28" rx="4" fill="#fff" stroke="#dce5f0"/><text x="162" y="184">17.05</text>
+    <rect x="202" y="166" width="84" height="28" rx="4" fill="#fff" stroke="#dce5f0"/><text x="244" y="184">2.6000</text>
+    <rect x="292" y="166" width="94" height="28" rx="4" fill="#fff" stroke="#dce5f0"/><text x="339" y="184">2.8333</text>
+    <rect x="392" y="166" width="94" height="28" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="439" y="184" font-weight="800" fill="#b45309">2.9894</text>
+  </g>
+
+  <!-- Right side: concrete formulas for each diagonal cell -->
+  <rect x="500" y="34" width="166" height="160" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="583" y="54" font-size="10.4" font-weight="800" fill="#1e3a8a" text-anchor="middle">Cách tính đường chéo</text>
+  <text x="510" y="75" font-size="9.2" font-weight="800" fill="#1d4ed8">TSP1 (hàng 1):</text>
+  <text x="510" y="90" font-size="8.9" font-family="'Roboto Mono',monospace" fill="#334155">(16.17−15.93)/(1.8−1.5)</text>
+  <text x="510" y="112" font-size="9.2" font-weight="800" fill="#047857">TSP2 (nhảy 2 mốc!):</text>
+  <text x="510" y="127" font-size="8.9" font-family="'Roboto Mono',monospace" fill="#065f46">(0.9−0.8)/(2.2−1.5)=0.1429</text>
+  <text x="510" y="149" font-size="9.2" font-weight="800" fill="#b45309">TSP3 (nhảy 3 mốc!):</text>
+  <text x="510" y="164" font-size="8.9" font-family="'Roboto Mono',monospace" fill="#92400e">(2.833−0.143)/(2.4−1.5)</text>
+  <text x="510" y="180" font-size="8.9" font-family="'Roboto Mono',monospace" font-weight="800" fill="#b45309">= 2.9894 (KHÔNG chia 3!)</text>
+
+  <text x="340" y="218" font-size="9.8" fill="#475569" text-anchor="middle">Lưu ý sống còn: Khác với cách đều, hệ số TSP ĐÃ CHỨA chia khoảng cách rồi ⇒ KHÔNG chia thêm cho k! khi viết đa thức!</text>
+</svg>
+</div>`;
+
+const SVG_INTERP_ERROR_OMEGA = `
+<div class="svg-box">
+<svg viewBox="0 0 680 212" width="680" height="212" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Đồ thị hàm |ω₄(x)| = |x(x-1)(x-2)(x-3)| cho thấy sai số nội suy nhỏ nhất ở giữa bảng và bùng nổ khi ngoại suy ngoài bảng">
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Nhìn đồ thị |ω₄(x)| = |x(x−1)(x−2)(x−3)| hiểu ngay: Vì sao GIỮA BẢNG chính xác nhất?</text>
+
+  <!-- Shaded zones -->
+  <!-- Left extrapolation red zone -->
+  <rect x="56" y="38" width="47.3" height="124" fill="#fee2e2" fill-opacity="0.55"/>
+  <!-- Outer interpolation amber zones -->
+  <rect x="103.3" y="38" width="157.8" height="124" fill="#fef3c7" fill-opacity="0.32"/>
+  <rect x="418.9" y="38" width="157.8" height="124" fill="#fef3c7" fill-opacity="0.32"/>
+  <!-- Center interpolation emerald zone -->
+  <rect x="261.1" y="38" width="157.8" height="124" fill="#d1fae5" fill-opacity="0.45"/>
+  <!-- Right extrapolation red zone -->
+  <rect x="576.7" y="38" width="47.3" height="124" fill="#fee2e2" fill-opacity="0.55"/>
+
+  <!-- Horizontal guides -->
+  <line x1="56" y1="104" x2="624" y2="104" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <line x1="56" y1="129.4" x2="624" y2="129.4" stroke="#6ee7b7" stroke-dasharray="4 3"/>
+  <line x1="56" y1="162" x2="628" y2="162" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Exact |omega4(x)| polyline -->
+  <polyline points="56,46 63.9,46 71.8,64 79.7,94.2 87.6,120.5 95.4,143 103.3,162 111.2,146.2 119.1,133.2 127,123 134.9,115.2 142.8,109.7 150.7,106.1 158.6,104.3 166.4,104.1 174.3,105.3 182.2,107.6 190.1,111 198,115.2 205.9,120.1 213.8,125.6 221.7,131.4 229.6,137.5 237.4,143.7 245.3,149.9 253.2,156.1 261.1,162 269,156.4 276.9,151.1 284.8,146.3 292.7,142 300.6,138.2 308.4,135.1 316.3,132.6 324.2,130.8 332.1,129.7 340,129.4 347.9,129.7 355.8,130.8 363.7,132.6 371.6,135.1 379.4,138.2 387.3,142 395.2,146.3 403.1,151.1 411,156.4 418.9,162 426.8,156.1 434.7,149.9 442.6,143.7 450.4,137.5 458.3,131.4 466.2,125.6 474.1,120.1 482,115.2 489.9,111 497.8,107.6 505.7,105.3 513.6,104.1 521.4,104.3 529.3,106.1 537.2,109.7 545.1,115.2 553,123 560.9,133.2 568.8,146.2 576.7,162 584.6,143 592.4,120.5 600.3,94.2 608.2,64 616.1,46 624,46" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+
+  <!-- Zero dots at nodes -->
+  <g fill="#0f172a">
+    <circle cx="103.3" cy="162" r="4"/><circle cx="261.1" cy="162" r="4"/>
+    <circle cx="418.9" cy="162" r="4"/><circle cx="576.7" cy="162" r="4"/>
+  </g>
+  <circle cx="340" cy="129.4" r="4.5" fill="#047857"/>
+
+  <!-- Labels -->
+  <text x="50" y="108" font-size="9.2" font-family="'Roboto Mono',monospace" fill="#b45309" text-anchor="end">1.00</text>
+  <text x="50" y="133" font-size="9.2" font-family="'Roboto Mono',monospace" fill="#047857" text-anchor="end">0.56</text>
+  <text x="50" y="165" font-size="9.2" font-family="'Roboto Mono',monospace" fill="#475569" text-anchor="end">0</text>
+
+  <text x="340" y="64" font-size="10.4" font-weight="800" fill="#065f46" text-anchor="middle">Vùng GIỮA [1; 2]</text>
+  <text x="340" y="80" font-size="9.4" fill="#065f46" text-anchor="middle">max |ω₄| = 0.5625 (NHỎ NHẤT!)</text>
+  <text x="182" y="80" font-size="9.4" font-weight="700" fill="#b45309" text-anchor="middle">Cận biên: max = 1.0</text>
+  <text x="498" y="80" font-size="9.4" font-weight="700" fill="#b45309" text-anchor="middle">Cận biên: max = 1.0</text>
+  <text x="72" y="138" font-size="8.6" font-weight="800" fill="#b91c1c" text-anchor="middle">Ngoại</text>
+  <text x="72" y="150" font-size="8.6" font-weight="800" fill="#b91c1c" text-anchor="middle">suy!</text>
+  <text x="608" y="138" font-size="8.6" font-weight="800" fill="#b91c1c" text-anchor="middle">Ngoại</text>
+  <text x="608" y="150" font-size="8.6" font-weight="800" fill="#b91c1c" text-anchor="middle">suy!</text>
+
+  <g font-family="'Roboto Mono',monospace" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">
+    <text x="103.3" y="178">x₀=0</text>
+    <text x="261.1" y="178">x₁=1</text>
+    <text x="340" y="178" fill="#047857">1.5</text>
+    <text x="418.9" y="178">x₂=2</text>
+    <text x="576.7" y="178">x₃=3</text>
+  </g>
+  <text x="340" y="201" font-size="9.8" fill="#475569" text-anchor="middle">|R₃(x)| ≤ (M₄/4!)·|ω₄(x)|: Tại các mốc sai số = 0; ở giữa [1;2] sai số bé nhất; ra ngoài [0;3] sai số phóng vọt!</text>
 </svg>
 </div>`;
 
 const SVG_NUM_DIFF = `
 <div class="svg-box">
-<svg viewBox="0 0 680 148" width="680" height="148" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Sơ đồ trọng số của 3 công thức đạo hàm số bậc O(h^2)">
-  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">3 công thức đạo hàm số bậc O(h²) — TẤT CẢ đều chia cho 2h!</text>
+<svg viewBox="0 0 680 218" width="680" height="218" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Bản đồ 5 mốc lưới chọn đúng công thức đạo hàm bậc O(h^2): cận trái cho x0, trung tâm cho các điểm trong và cận phải cho x4">
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Bản đồ 5 mốc lưới (CK 2023.2 C5): Nút nào dùng công thức đạo hàm O(h²) nào? (Tất cả chia 2h!)</text>
 
-  <!-- Forward 3pt -->
-  <g transform="translate(22,38)">
-    <rect x="0" y="0" width="198" height="94" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-    <text x="99" y="20" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">3 điểm cận TRÁI (biên đầu x₀)</text>
+  <!-- 5-node grid line at top -->
+  <line x1="74" y1="54" x2="606" y2="54" stroke="#94a3b8" stroke-width="2"/>
+  <g font-family="'Roboto Mono',monospace" font-size="10" font-weight="800" text-anchor="middle">
+    <circle cx="94" cy="54" r="11" fill="#1d4ed8"/><text x="94" y="58" fill="#fff">x₀</text>
+    <text x="94" y="78" font-size="8.8" fill="#1d4ed8">Cận TRÁI</text>
+
+    <circle cx="217" cy="54" r="11" fill="#047857"/><text x="217" y="58" fill="#fff">x₁</text>
+    <circle cx="340" cy="54" r="11" fill="#047857"/><text x="340" y="58" fill="#fff">x₂</text>
+    <circle cx="463" cy="54" r="11" fill="#047857"/><text x="463" y="58" fill="#fff">x₃</text>
+    <text x="340" y="78" font-size="8.8" fill="#065f46">3 điểm trong → đều dùng TRUNG TÂM</text>
+
+    <circle cx="586" cy="54" r="11" fill="#b45309"/><text x="586" y="58" fill="#fff">x₄</text>
+    <text x="586" y="78" font-size="8.8" fill="#b45309">Cận PHẢI</text>
+  </g>
+
+  <!-- 3 cards below -->
+  <g transform="translate(20,94)">
+    <rect x="0" y="0" width="200" height="104" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="100" y="20" font-size="10.8" font-weight="800" fill="#1e3a8a" text-anchor="middle">3 điểm cận TRÁI (tại x₀)</text>
     <g font-family="'Roboto Mono',monospace" font-size="12" font-weight="800" text-anchor="middle">
       <circle cx="42" cy="48" r="14" fill="#1d4ed8"/><text x="42" y="52" fill="#fff">−3</text>
-      <circle cx="99" cy="48" r="14" fill="#dbeafe" stroke="#1d4ed8"/><text x="99" y="52" fill="#1e3a8a">+4</text>
-      <circle cx="156" cy="48" r="14" fill="#dbeafe" stroke="#1d4ed8"/><text x="156" y="52" fill="#1e3a8a">−1</text>
+      <circle cx="100" cy="48" r="14" fill="#dbeafe" stroke="#1d4ed8"/><text x="100" y="52" fill="#1e3a8a">+4</text>
+      <circle cx="158" cy="48" r="14" fill="#dbeafe" stroke="#1d4ed8"/><text x="158" y="52" fill="#1e3a8a">−1</text>
     </g>
-    <text x="99" y="80" font-size="9.8" fill="#334155" text-anchor="middle">y′(x₀) ≈ (−3y₀+4y₁−y₂) / (2h)</text>
+    <text x="100" y="80" font-size="9.5" fill="#334155" text-anchor="middle" font-family="'Roboto Mono',monospace">(−3y₀+4y₁−y₂)/(2h)</text>
+    <text x="100" y="95" font-size="8.8" fill="#64748b" text-anchor="middle">Dùng x₀, x₁, x₂ (tổng = 0)</text>
   </g>
 
-  <!-- Central -->
-  <g transform="translate(241,38)">
-    <rect x="0" y="0" width="198" height="94" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-    <text x="99" y="20" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">TRUNG TÂM (các điểm trong xᵢ)</text>
+  <g transform="translate(240,94)">
+    <rect x="0" y="0" width="200" height="104" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+    <text x="100" y="20" font-size="10.8" font-weight="800" fill="#065f46" text-anchor="middle">TRUNG TÂM (tại x₁, x₂, x₃)</text>
     <g font-family="'Roboto Mono',monospace" font-size="12" font-weight="800" text-anchor="middle">
       <circle cx="42" cy="48" r="14" fill="#d1fae5" stroke="#047857"/><text x="42" y="52" fill="#065f46">−1</text>
-      <circle cx="99" cy="48" r="14" fill="#047857"/><text x="99" y="52" fill="#fff">0</text>
-      <circle cx="156" cy="48" r="14" fill="#d1fae5" stroke="#047857"/><text x="156" y="52" fill="#065f46">+1</text>
+      <circle cx="100" cy="48" r="14" fill="#047857"/><text x="100" y="52" fill="#fff">0</text>
+      <circle cx="158" cy="48" r="14" fill="#d1fae5" stroke="#047857"/><text x="158" y="52" fill="#065f46">+1</text>
     </g>
-    <text x="99" y="80" font-size="9.8" fill="#334155" text-anchor="middle">y′(xᵢ) ≈ (yᵢ₊₁ − yᵢ₋₁) / (2h)</text>
+    <text x="100" y="80" font-size="9.5" fill="#334155" text-anchor="middle" font-family="'Roboto Mono',monospace">(yᵢ₊₁ − yᵢ₋₁)/(2h)</text>
+    <text x="100" y="95" font-size="8.8" fill="#64748b" text-anchor="middle">Hai nút kề hai bên (tổng = 0)</text>
   </g>
 
-  <!-- Backward 3pt -->
-  <g transform="translate(460,38)">
-    <rect x="0" y="0" width="198" height="94" rx="9" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
-    <text x="99" y="20" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">3 điểm cận PHẢI (biên cuối xₙ)</text>
+  <g transform="translate(460,94)">
+    <rect x="0" y="0" width="200" height="104" rx="9" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+    <text x="100" y="20" font-size="10.8" font-weight="800" fill="#b45309" text-anchor="middle">3 điểm cận PHẢI (tại x₄)</text>
     <g font-family="'Roboto Mono',monospace" font-size="12" font-weight="800" text-anchor="middle">
       <circle cx="42" cy="48" r="14" fill="#fef3c7" stroke="#b45309"/><text x="42" y="52" fill="#b45309">+1</text>
-      <circle cx="99" cy="48" r="14" fill="#fef3c7" stroke="#b45309"/><text x="99" y="52" fill="#b45309">−4</text>
-      <circle cx="156" cy="48" r="14" fill="#b45309"/><text x="156" y="52" fill="#fff">+3</text>
+      <circle cx="100" cy="48" r="14" fill="#fef3c7" stroke="#b45309"/><text x="100" y="52" fill="#b45309">−4</text>
+      <circle cx="158" cy="48" r="14" fill="#b45309"/><text x="158" y="52" fill="#fff">+3</text>
     </g>
-    <text x="99" y="80" font-size="9.8" fill="#334155" text-anchor="middle">y′(xₙ) ≈ (yₙ₋₂−4yₙ₋₁+3yₙ) / (2h)</text>
+    <text x="100" y="80" font-size="9.5" fill="#334155" text-anchor="middle" font-family="'Roboto Mono',monospace">(yₙ₋₂−4yₙ₋₁+3yₙ)/(2h)</text>
+    <text x="100" y="95" font-size="8.8" fill="#64748b" text-anchor="middle">Dùng xₙ₋₂, xₙ₋₁, xₙ (tổng = 0)</text>
   </g>
 </svg>
 </div>`;
 
 window.PPT_THEORY_DEEP['interp'] = {
   essence: `
-    <p><strong>Nội suy là chuyên đề SỐ 1 — xuất hiện ở 12/12 đề thi cuối kỳ!</strong> Bạn có một bảng số liệu chính xác <code>(x₀, y₀), …, (xₙ, yₙ)</code> (từ bảng tra hoặc thí nghiệm ít nhiễu) và muốn ước tính <code>y(x)</code> hoặc <code>y'(x)</code> ở một điểm nằm <em>giữa</em> các mốc. Định lý tồn tại–duy nhất khẳng định: luôn có <strong>DUY NHẤT 1 đa thức <code>Pₙ(x)</code> bậc ≤ n</strong> đi qua đúng tất cả <code>n+1</code> điểm đó!</p>
-    <p><strong>Điều giải phóng tư duy nhất:</strong> Lagrange, Newton tiến, Newton lùi đều chỉ là <strong>3 cách viết khác nhau của CÙNG MỘT đa thức</strong>. Đề bắt chọn cách nào thì bạn đi theo cách đó để tính cho gọn và đúng ý chấm điểm!</p>
+    <p><strong>Nội suy là chuyên đề SỐ 1 — xuất hiện ở 12/12 đề thi cuối kỳ (chắc chắn 2–3 điểm!).</strong> Giả sử bạn có một bảng giá trị đo chính xác gồm <code>n + 1</code> điểm <code>(x₀, y₀), (x₁, y₁), …, (xₙ, yₙ)</code> nhưng <em>không biết công thức hàm <code>y = f(x)</code></em> (hoặc hàm quá phức tạp). Làm sao ước tính <code>f(x*)</code> hay đạo hàm <code>f'(x*)</code> tại một điểm <code>x*</code> bất kỳ?</p>
+    <p><strong>Ý tưởng cốt lõi:</strong> Thay <code>f(x)</code> bằng một <strong>đa thức <code>Pₙ(x)</code> bậc ≤ n</strong> đi qua ĐÚNG tất cả <code>n + 1</code> điểm đó (<code>Pₙ(xᵢ) = yᵢ</code> với mọi <code>i</code>). Định lý tồn tại–duy nhất chứng minh: <em>luôn tồn tại DUY NHẤT 1 đa thức như vậy!</em></p>
+    <p><strong>Điều quan trọng nhất giúp bạn hết rối:</strong> <em>Lagrange</em>, <em>Newton tiến</em>, <em>Newton lùi</em>, và <em>Newton mốc bất kỳ</em> đều cho ra <strong>CÙNG MỘT ĐA THỨC DUY NHẤT</strong> — chúng chỉ là 4 cách viết khác nhau để tính cho nhanh tùy vào cấu trúc bảng số liệu!</p>
+    ${SVG_INTERP_DECISION}
   `,
   mechanics: `
-    <h4>1. Đa thức nội suy Lagrange (Mốc bất kỳ, ít điểm: 3–4 điểm)</h4>
-    <p>Ý tưởng thiên tài: dựng <code>n+1</code> "công tắc" <code>lᵢ(x)</code> sao cho <code>lᵢ(xᵢ) = 1</code> và <code>lᵢ(xⱼ) = 0</code> với mọi <code>j ≠ i</code>:</p>
-    <div class="eq-line"><code>L(x) = ∑ yᵢ · lᵢ(x), &nbsp; lᵢ(x) = ∏<sub>j≠i</sub> (x − xⱼ) / ∏<sub>j≠i</sub> (xᵢ − xⱼ)</code></div>
-    <p>Nhược điểm: mỗi khi thêm 1 mốc mới phải tính lại từ đầu toàn bộ! Vì vậy với bảng 4–7 mốc, người ta dùng <strong>Newton</strong> (thêm mốc chỉ cộng thêm 1 số hạng).</p>
+    <h4>1. Đa thức nội suy Lagrange — Bản chất "công tắc" &amp; Ví dụ chạy tay (CK 2021.2 C1)</h4>
+    <p>Làm sao dựng một đa thức đi qua 3 điểm <code>(x₀, y₀), (x₁, y₁), (x₂, y₂)</code> mà không cần giải hệ phương trình 3×3? Lagrange nghĩ ra mẹo cực thông minh: dựng 3 đa thức cơ bản ("công tắc") <code>l₀(x), l₁(x), l₂(x)</code> sao cho mỗi công tắc chỉ <strong>bật <code>= 1</code> tại đúng mốc của nó và tắt <code>= 0</code> tại tất cả các mốc còn lại</strong>!</p>
+    ${SVG_LAGRANGE_BASIS}
+    <p><strong>Ví dụ chạy tay đầy đủ (CK 2021.2 C1):</strong> Tìm đa thức Lagrange của <code>f(x) = 2/x</code> qua 3 mốc <code>x₀ = 2 (y₀ = 1)</code>, <code>x₁ = 2.75 (y₁ = 8/11 ≈ 0.7272727)</code>, <code>x₂ = 4 (y₂ = 0.5)</code>, rồi tính <code>f(2.5), f'(2.5)</code>:</p>
+    <div class="step-calc">
+      • <strong>Số hạng 0:</strong> <code>y₀·l₀(x) = 1 · (x − 2.75)(x − 4) / [(2 − 2.75)(2 − 4)] = (x² − 6.75x + 11) / 1.5 = 0.6666667x² − 4.5x + 7.3333333</code><br>
+      • <strong>Số hạng 1:</strong> <code>y₁·l₁(x) = (8/11) · (x − 2)(x − 4) / [(0.75)(−1.25)] = −0.7757576(x² − 6x + 8) = −0.7757576x² + 4.6545455x − 6.2060606</code><br>
+      • <strong>Số hạng 2:</strong> <code>y₂·l₂(x) = 0.5 · (x − 2)(x − 2.75) / [(2)(1.25)] = 0.2(x² − 4.75x + 5.5) = 0.2x² − 0.95x + 1.1</code><br>
+      ⇒ <strong>Cộng 3 dòng theo từng bậc:</strong> <code>L(x) = <strong>0.0909091x² − 0.7954545x + 2.2272727</strong></code><br>
+      ⇒ <code>L(2.5) = <strong>0.8068182</strong></code> (giá trị đúng <code>2/2.5 = 0.8</code>) &nbsp;|&nbsp; <code>L'(x) = 0.1818182x − 0.7954545 ⇒ L'(2.5) = <strong>−0.3409091</strong></code> (đúng <code>−0.32</code>).
+    </div>
+    <p><em>Nhược điểm của Lagrange:</em> Khi bảng có 5–7 mốc (như CK 2025.2 Đ1 C3), khai triển 7 tích bậc 6 cực kỳ tốn công và dễ sai; hơn nữa thêm 1 mốc mới là phải bỏ hết làm lại từ đầu! Đó là lý do đề thi dùng <strong>Newton</strong>.</p>
 
-    <h4>2. Newton cách đều (Tiến &amp; Lùi) — Cách lập Bảng sai phân</h4>
-    <p>Khi các mốc cách đều <code>xₖ = x₀ + k·h</code>, đổi biến không thứ nguyên <code>t = (x − x₀)/h</code> (tiến) hoặc <code>t = (x − xₙ)/h</code> (lùi) giúp rút gọn hết các mẫu số <code>xᵢ − xⱼ</code> thành giai thừa <code>k!</code>!</p>
+    <h4>2. Newton cách đều (Tiến &amp; Lùi) — Cách lập Bảng sai phân từ con số 0</h4>
+    <p>Khi các mốc cách đều <code>xₖ = x₀ + k·h</code>, ta lập <strong>Bảng sai phân</strong> bằng một quy tắc duy nhất: <em>mỗi cột mới bằng <strong>ô ngay bên trái trừ ô chéo trên-trái</strong></em> (tức số dưới trừ số trên!). Nhờ đổi biến không thứ nguyên <code>t = (x − x₀)/h</code> (tiến) hoặc <code>t = (x − xₙ)/h</code> (lùi), mọi mẫu số đều rút gọn thành giai thừa <code>1!, 2!, 3!, …</code> cực đẹp!</p>
     ${SVG_DIFF_TRIANGLE}
     <ul>
-      <li><strong>Newton tiến (ưu tiên khi <code>x</code> gần đầu bảng <code>x₀</code>):</strong>
-        <div class="eq-line"><code>P(t) = y₀ + (Δy₀/1!)·t + (Δ²y₀/2!)·t(t−1) + … + (Δⁿy₀/n!)·t(t−1)…(t−n+1)</code></div>
+      <li><strong>Công thức Newton TIẾN (chọn khi <code>x*</code> gần đầu bảng <code>x₀</code>, đặt <code>x = x₀ + h·t ⇒ t = (x − x₀)/h &gt; 0</code>):</strong>
+        <div class="eq-line"><code>P(t) = y₀ + (Δy₀/1!)·t + (Δ²y₀/2!)·t(t − 1) + … + (Δⁿy₀/n!)·t(t − 1)…(t − n + 1)</code></div>
       </li>
-      <li><strong>Newton lùi (ưu tiên khi <code>x</code> gần cuối bảng <code>xₙ</code>):</strong>
-        <div class="eq-line"><code>P(t) = yₙ + (∇yₙ/1!)·t + (∇²yₙ/2!)·t(t+1) + … + (∇ⁿyₙ/n!)·t(t+1)…(t+n−1)</code></div>
+      <li><strong>Công thức Newton LÙI (chọn khi <code>x*</code> gần cuối bảng <code>xₙ</code>, đặt <code>x = xₙ + h·t ⇒ t = (x − xₙ)/h &lt; 0</code>):</strong>
+        <div class="eq-line"><code>P(t) = yₙ + (∇yₙ/1!)·t + (∇²yₙ/2!)·t(t + 1) + … + (∇ⁿyₙ/n!)·t(t + 1)…(t + n − 1)</code></div>
+        <em>Mẹo nhớ dấu:</em> Tiến bắt đầu từ <code>x₀</code> đi về bên phải nên nhân các ngoặc <strong>trừ</strong> <code>t(t−1)(t−2)…</code>; Lùi bắt đầu từ <code>xₙ</code> đi ngược về bên trái nên nhân các ngoặc <strong>cộng</strong> <code>t(t+1)(t+2)…</code>!
       </li>
     </ul>
 
-    <h4>3. Bảng tích S (sơ đồ Horner chuẩn FaMI Rebel Club) — Ví dụ chạy tay nhỏ</h4>
-    <p>Thay vì khai triển ngoặc <code>t(t−1)(t−2)…</code> rất dễ sai dấu, ta nhân ma trận <strong><code>p(t) = Dᵀ · S · (tᵐ, …, t, 1)ᵀ</code></strong> với <code>D = (y₀, Δy₀/1!, Δ²y₀/2!, …)ᵀ</code>.</p>
+    <h4>3. Biến đổi về dạng chính tắc siêu nhanh bằng Bảng tích S (Horner chuẩn FaMI)</h4>
+    <p>Nếu đề chỉ bảo tính <code>P(t*)</code>, bạn có thể thay thẳng <code>t*</code> vào dạng tích. Nhưng hầu hết đề HUST yêu cầu <strong>viết đa thức dạng chính tắc <code>aₙtⁿ + … + a₁t + a₀</code></strong> (hoặc tính cả đạo hàm <code>P'(t)</code>). Khai triển tay <code>t(t−1)(t−2)(t−3)(t−4)</code> rất dễ nhầm dấu — nên ta làm đúng <strong>2 bước gọn gàng</strong>:</p>
     ${SVG_HORNER_TABLE}
-    <p><strong>Ví dụ thật (4 mốc <code>0, 1, 2, 3</code>; <code>y = 0.1, 0.9, 2.1, 3.2</code> — CK 2024.1 Đ1 C3):</strong></p>
-    <div class="table-scroll"><table class="ppt-table compact">
-      <thead><tr><th>aₙ</th><th>t³</th><th>t²</th><th>t</th><th>1</th><th>Đa thức hàng tương ứng</th></tr></thead>
-      <tbody>
-        <tr><th>—</th><td class="empty-cell"></td><td class="empty-cell"></td><td class="empty-cell"></td><td>1</td><td class="left"><code>1</code></td></tr>
-        <tr><th class="hl-cell">0</th><td class="empty-cell"></td><td class="empty-cell"></td><td>1</td><td>0</td><td class="left"><code>t</code></td></tr>
-        <tr><th class="hl-cell">1</th><td class="empty-cell"></td><td>1</td><td>−1</td><td>0</td><td class="left"><code>t(t−1) = t² − t</code></td></tr>
-        <tr><th class="hl-cell">2</th><td>1</td><td>−3</td><td>2</td><td>0</td><td class="left"><code>t(t−1)(t−2) = t³ − 3t² + 2t</code></td></tr>
-      </tbody>
-    </table></div>
-    <p>Nhân với <code>D = (0.1, 0.8/1, 0.4/2, −0.5/6)ᵀ = (0.1, 0.8, 0.2, −0.0833333)ᵀ</code> theo từng cột → <code>P(t) = −0.0833333t³ + 0.45t² + 0.4333333t + 0.1</code>! <em>(Dùng mẹo Casio 880: so sánh <code>f(0.37)</code> dạng tích với <code>g(0.37)</code> dạng chính tắc, hiệu = 0 là chắc chắn đúng 100%!)</em></p>
+    ${SVG_DTS_DOT_PRODUCT}
+    <p><strong>Ví dụ chạy tay đầy đủ (1) — Newton TIẾN (CK 2024.1 Đ1 C3):</strong> Từ bảng 4 mốc <code>x = 0, 1, 2, 3</code>; <code>y = 0.1, 0.9, 2.1, 3.2</code> (<code>h = 1 ⇒ t = x</code>) ở 2 hình trên:</p>
+    <ol>
+      <li>Đọc đường chéo chính Bảng sai phân: <code>0.1, 0.8, 0.4, −0.5</code> ⇒ chia <code>k!</code> được <code>D = (0.1, 0.8, 0.2, −0.0833333)ᵀ</code>.</li>
+      <li>Lập Bảng tích <code>S</code> (4 dòng ứng với <code>1</code>, <code>t</code>, <code>t(t−1)</code>, <code>t(t−1)(t−2)</code>) rồi nhân từng cột với <code>D</code> (như Bước B ở trên):
+        <div class="step-calc emerald">P(t) = <strong>−0.0833333t³ + 0.45t² + 0.4333333t + 0.1</strong> &nbsp;⇒&nbsp; P(1.5) = <strong>1.4812500</strong></div>
+      </li>
+      <li>Kiểm chứng 3 giây: thay <code>t = 1</code> → <code>−0.0833333 + 0.45 + 0.4333333 + 0.1 = 0.9000000 = y₁</code> ✓ (chắc chắn đúng 100%!).</li>
+    </ol>
 
-    <h4>4. Newton mốc bất kỳ (Bảng tỷ sai phân TSP)</h4>
-    <p>Khi bước lưới KHÔNG đều (ví dụ <code>1.5, 1.8, 2.2, 2.4, 2.7</code> ở CK 2020.1 C2), ta không rút được <code>h</code> mà phải chia cho khoảng cách hai đầu mút:</p>
-    <div class="eq-line"><code>f[xᵢ, …, xᵢ₊ₖ] = (f[xᵢ₊₁, …, xᵢ₊ₖ] − f[xᵢ, …, xᵢ₊ₖ₋₁]) / (xᵢ₊ₖ − xᵢ)</code></div>
-    <p><em>Chú ý mẫu số là <strong><code>xᵢ₊ₖ − xᵢ</code></strong> (mốc cuối trừ mốc đầu của đúng nhóm phần tử đó!), KHÔNG phải hai mốc liền kề!</em> Sau đó cũng dùng Bảng tích S với <code>aₙ = x₀, x₁, x₂, …</code>.</p>
+    <p><strong>Ví dụ chạy tay (2) — Newton LÙI &amp; Đạo hàm (CK 2023.1 Đ2 C2):</strong> Cho 6 mốc <code>x = 3, 3.3, 3.6, 3.9, 4.2, 4.5</code> (<code>h = 0.3</code>), yêu cầu viết Newton lùi từ <code>x₅ = 4.5</code> và tính <code>y(3.7), y'(3.7)</code>:</p>
+    <div class="step-calc">
+      • <strong>Đổi biến:</strong> <code>x = 4.5 + 0.3t ⇒ t = (3.7 − 4.5)/0.3 = <strong>−2.6666667</strong></code> (chú ý <strong><code>t &lt; 0</code></strong>!)<br>
+      • <strong>Đọc hàng cuối Bảng sai phân:</strong> <code>2.7089, 1, −0.1662, −1.2173, −1.6443, −1.335</code> ⇒ chia <code>0!..5!</code> được <code>D = (2.7089, 1, −0.0831, −0.2028833, −0.0685125, −0.011125)ᵀ</code>.<br>
+      • <strong>Bảng tích S Newton lùi</strong> dùng cột <code>aₙ = <strong>0, −1, −2, −3, −4</strong></code> (vì nhân <code>t(t+1)(t+2)(t+3)(t+4)</code>!) ⇒ <code>P(t) = −0.011125t⁵ − 0.1797625t⁴ − 1.0033333t³ − 2.0016375t² − 0.1669417t + 2.7089</code>.<br>
+      • <strong>Thế <code>t = −2.6666667</code>:</strong> <code>y(3.7) ≈ P(t) = <strong>0.3563527</strong></code>; &nbsp; <code>P'(t) = −0.0735071</code> ⇒ <strong><code>y'(3.7) ≈ P'(t)/h = −0.0735071 / 0.3 = −0.2450237</code></strong>!
+    </div>
 
-    <h4>5. Đánh giá sai số nội suy &amp; Đạo hàm số</h4>
+    <h4>4. Newton mốc BẤT KỲ — Cách lập Bảng Tỷ sai phân (TSP) (CK 2020.1 Đ1 C2)</h4>
+    <p>Khi bước nhảy giữa các mốc <code>xᵢ</code> <strong>không bằng nhau</strong> (ví dụ <code>1.5, 1.8, 2.2, 2.4</code> cách nhau <code>0.3, 0.4, 0.2</code>), ta không thể đặt <code>t = (x − x₀)/h</code>. Thay vào đó, ở mỗi bước trừ hai ô cạnh nhau ta <strong>chia ngay cho khoảng cách giữa mốc cuối và mốc đầu</strong> tạo ra nhóm đó:</p>
+    <div class="eq-line"><code>f[xᵢ, …, xᵢ₊ₖ] = ( f[xᵢ₊₁, …, xᵢ₊ₖ] − f[xᵢ, …, xᵢ₊ₖ₋₁] ) / ( xᵢ₊ₖ − xᵢ )</code></div>
+    ${SVG_TSP_TABLE}
+    <p>Sau khi có đường chéo chính <code>D = (15.93, 0.8000, 0.142857, 2.989418)ᵀ</code>, viết thẳng đa thức (<strong>KHÔNG chia thêm <code>k!</code></strong> vì đã chia <code>(xᵢ₊ₖ − xᵢ)</code> ngay trong bảng rồi!):</p>
+    <div class="step-calc emerald">
+      P(x) = 15.93 + 0.8(x − 1.5) + 0.142857(x − 1.5)(x − 1.8) + 2.989418(x − 1.5)(x − 1.8)(x − 2.2)<br>
+      ⇒ Bảng tích S với <code>aₙ = 1.5, 1.8, 2.2</code> cho chính tắc: <code>P(x) = 2.989418x³ − 16.298942x² + 30.103175x − 2.641429</code> &nbsp;|&nbsp; <code>P(1.95) = <strong>16.249196</strong></code>.
+    </div>
+
+    <h4>5. Đánh giá sai số nội suy &amp; Tại sao ngoại suy rất nguy hiểm?</h4>
+    <p>Nếu hàm gốc <code>f(x)</code> có đạo hàm cấp <code>n + 1</code> bị chặn <code>|f⁽ⁿ⁺¹⁾(x)| ≤ Mₙ₊₁</code> trên đoạn chứa tất cả các mốc và điểm <code>x</code>, thì sai số khi thay <code>f(x)</code> bằng đa thức nội suy <code>Pₙ(x)</code> thỏa:</p>
+    <div class="eq-line"><code>|Rₙ(x)| = |f(x) − Pₙ(x)| ≤ [ Mₙ₊₁ / (n + 1)! ] · |(x − x₀)(x − x₁)…(x − xₙ)| = [Mₙ₊₁/(n+1)!] · |ωₙ₊₁(x)|</code></div>
+    ${SVG_INTERP_ERROR_OMEGA}
+    <p><strong>Ví dụ đánh giá sai số (CK 2024.1 Đ1 C3b):</strong> Biết <code>|f⁽⁴⁾(x)| ≤ 1</code> trên <code>[0; 3]</code>, đánh giá sai số tại <code>x = 1.5</code> (với 4 mốc <code>0, 1, 2, 3</code> → <code>n = 3, n + 1 = 4</code>):</p>
+    <div class="step-calc">
+      <code>|ω₄(1.5)| = |(1.5 − 0)(1.5 − 1)(1.5 − 2)(1.5 − 3)| = 1.5 × 0.5 × 0.5 × 1.5 = <strong>0.5625</strong></code><br>
+      ⇒ <code>|R₃(1.5)| ≤ (1 / 4!) × 0.5625 = 0.5625 / 24 = <strong>0.0234375</strong></code>.
+    </div>
+
+    <h4>6. Đạo hàm số — 2 cách tính &amp; Nguồn gốc công thức 3 điểm O(h²)</h4>
+    <p>Trong đề thi HUST có đúng <strong>2 tình huống</strong> hỏi tính đạo hàm gần đúng:</p>
     <ul>
-      <li><strong>Sai số phần dư nội suy:</strong> Nếu biết <code>|f⁽ⁿ⁺¹⁾(x)| ≤ Mₙ₊₁</code> trên đoạn chứa các mốc và điểm <code>x</code>:
-        <div class="eq-line"><code>|Rₙ(x)| = |f(x) − Pₙ(x)| ≤ [Mₙ₊₁ / (n + 1)!] · |ωₙ₊₁(x)|</code> &nbsp; với <code>ωₙ₊₁(x) = (x − x₀)(x − x₁)…(x − xₙ)</code></div>
-        Nhìn vào <code>|ωₙ₊₁(x)|</code> sẽ thấy ngay: điểm <code>x</code> nằm càng gần <strong>giữa bảng</strong> sai số càng nhỏ; nội suy càng sát biên hoặc <em>ngoại suy</em> ra ngoài bảng thì sai số phình to cực nhanh!</li>
-      <li><strong>Đạo hàm từ đa thức Newton:</strong> Vì <code>t = (x − x₀)/h</code> nên theo quy tắc hàm hợp <code>dt/dx = 1/h</code> ⇒ <strong><code>y'(x) ≈ P'(t) / h</code></strong>!</li>
-      <li><strong>Đạo hàm số 3 điểm &amp; trung tâm (bậc O(h²)):</strong> (chứng minh từ Taylor bậc 2 triệt tiêu hạng <code>h²</code>!)</li>
+      <li><strong>Tình huống A — Tính <code>y'(x*)</code> tại điểm nằm GIỮA các mốc (như <code>y'(1.8)</code>, <code>y'(3.7)</code>):</strong> Lấy đạo hàm đa thức Newton <code>P(t)</code> theo biến <code>t</code>, thế <code>t*</code> rồi <strong>chia cho bước lưới <code>h</code></strong> (quy tắc hàm hợp <code>dP/dx = (dP/dt)·(dt/dx) = P'(t)/h</code>).</li>
+      <li><strong>Tình huống B — Tính <code>y'(xᵢ)</code> ngay tại các MỐC cách đều (CK 2023.2 C5, CK 2024.2 C2a):</strong> Dùng 3 công thức bậc <code>O(h²)</code> suy trực tiếp từ khai triển Taylor (triệt tiêu sạch số hạng <code>h²</code>!):
+        <div class="step-calc">
+          • <strong>Trung tâm (điểm trong):</strong> <code>y(xᵢ+h) − y(xᵢ−h) = [yᵢ + hyᵢ' + (h²/2)yᵢ'' + …] − [yᵢ − hyᵢ' + (h²/2)yᵢ'' − …] = 2h·yᵢ' + O(h³)</code><br>
+          &nbsp;&nbsp;⇒ <strong><code>y'(xᵢ) ≈ (yᵢ₊₁ − yᵢ₋₁) / (2h)</code></strong> (sai số <code>O(h²)</code> — gọn và chính xác hơn nhiều so với <code>(yᵢ₊₁ − yᵢ)/h</code> bậc <code>O(h)</code>!)<br>
+          • <strong>3 điểm cận trái (biên đầu <code>x₀</code>):</strong> Lấy <code>4·y(x₀+h) − y(x₀+2h) − 3y₀</code> để khử <code>h²y₀''</code> (vì <code>4·(h²/2) − (4h²/2) = 0</code>!)<br>
+          &nbsp;&nbsp;⇒ <strong><code>y'(x₀) ≈ (−3y₀ + 4y₁ − y₂) / (2h)</code></strong> &nbsp;|&nbsp; Đổi ngược <code>h → −h</code> ra ngay <strong>cận phải: <code>y'(xₙ) ≈ (yₙ₋₂ − 4yₙ₋₁ + 3yₙ) / (2h)</code></strong>!
+        </div>
+      </li>
     </ul>
     ${SVG_NUM_DIFF}
+    <p><strong>Ví dụ chạy tay (CK 2023.2 Đ1 C5):</strong> Cho 5 mốc <code>x = 2, 2.2, 2.4, 2.6, 2.8</code> (<code>h = 0.2 ⇒ 2h = 0.4</code>), <code>y = [29.5562, 43.6811, 63.4935, 91.0149, 128.926]</code>:</p>
+    <div class="step-calc emerald">
+      • <strong>Biên trái <code>x₀ = 2</code> (3 điểm cận trái):</strong> <code>y'(2) ≈ [−3(29.5562) + 4(43.6811) − 63.4935] / 0.4 = <strong>56.40575</strong></code><br>
+      • <strong>Điểm trong <code>x₁ = 2.2</code> (Trung tâm):</strong> <code>y'(2.2) ≈ (63.4935 − 29.5562) / 0.4 = <strong>84.84325</strong></code><br>
+      • <strong>Biên phải <code>x₄ = 2.8</code> (3 điểm cận phải):</strong> <code>y'(2.8) ≈ [63.4935 − 4(91.0149) + 3(128.926)] / 0.4 = <strong>215.52975</strong></code>
+    </div>
   `,
   traps: `<ul>
-    <li><strong>Bẫy 1 — Quên chia <code>h</code> khi tính đạo hàm <code>y'(x)</code> từ <code>P(t)</code>:</strong> Tính xong <code>P'(t*)</code> mà dừng luôn là mất nửa điểm! Nhớ <code>y'(x*) ≈ P'(t*) / h</code>.</li>
-    <li><strong>Bẫy 2 — Nhầm dấu <code>t</code> trong Newton lùi (CK 2023.1 Đ2):</strong> Với <code>x = 4.5 + 0.3t</code> tại <code>x = 3.7</code> thì <code>t = −8/3 ≈ −2.6666667</code> (số <strong>ÂM</strong>!), và Bảng tích S dùng <code>aₙ = 0, −1, −2, …</code> (nhân <code>t(t+1)(t+2)…</code>).</li>
-    <li><strong>Bẫy 3 — Chia nhầm mẫu số ở Tỷ sai phân (TSP):</strong> Ở cột <code>TSP2</code> (3 mốc <code>x₀, x₁, x₂</code>), mẫu số phải là <code>x₂ − x₀</code> (KHÔNG phải <code>x₂ − x₁</code>!).</li>
-    <li><strong>Bẫy 4 — Quên kiểm tra tổng 3 hệ số đạo hàm = 0:</strong> Mẹo tự kiểm tra siêu nhanh: <code>−3 + 4 − 1 = 0</code>, <code>−1 + 0 + 1 = 0</code>, <code>+1 − 4 + 3 = 0</code>! Nếu cộng lại ≠ 0 chắc chắn chép nhầm dấu. Và mẫu số LUÔN là <strong><code>2h</code></strong>!</li>
-    <li><strong>Bẫy 5 — Dấu trừ của sai phân bậc cao:</strong> Sai số chỉ 1 số âm ở <code>SP2</code> sẽ lan truyền sai hết <code>SP3, SP4, SP5, SP6</code> (tạo thành tam giác Pascal sai!). Hãy dùng <strong>Casio 880 Spreadsheet</strong> để lập <code>SP1..SP4</code>!</li>
+    <li><strong>Bẫy 1 — Quên chia <code>h</code> khi tính đạo hàm <code>y'(x)</code> từ <code>P(t)</code>:</strong> Tính xong <code>P'(t*)</code> mà dừng luôn là mất nửa điểm! Nhớ <code>y'(x*) ≈ P'(t*) / h</code> (VD với <code>h = 0.3</code> ở CK 2023.1, quên chia <code>0.3</code> là lệch gấp 3.33 lần!).</li>
+    <li><strong>Bẫy 2 — Nhầm dấu <code>t</code> và dấu cột <code>aₙ</code> trong Newton lùi (CK 2023.1 Đ2):</strong> Với <code>x = 4.5 + 0.3t</code> tại <code>x = 3.7</code> thì <code>t = −8/3 ≈ −2.6666667</code> (số <strong>ÂM</strong>!), và Bảng tích S dùng <code>aₙ = 0, −1, −2, …</code> (để nhân <code>t(t+1)(t+2)…</code> chứ KHÔNG phải <code>t(t−1)</code>!).</li>
+    <li><strong>Bẫy 3 — Chia nhầm mẫu số ở Bảng Tỷ sai phân (TSP) hoặc chia thừa thêm <code>k!</code>:</strong> Ở cột <code>TSP2</code> (3 mốc <code>x₀, x₁, x₂</code>), mẫu số phải là <code>x₂ − x₀</code> (nhảy 2 mốc, KHÔNG phải <code>x₂ − x₁</code>!), và khi lập đa thức từ TSP tuyệt đối <strong>KHÔNG chia thêm <code>k!</code></strong>!</li>
+    <li><strong>Bẫy 4 — Quên kiểm tra tổng 3 hệ số đạo hàm = 0 &amp; mẫu số <code>2h</code>:</strong> Tự soát trong 2 giây: <code>−3 + 4 − 1 = 0</code>, <code>−1 + 0 + 1 = 0</code>, <code>+1 − 4 + 3 = 0</code>! Cộng lại khác 0 là chắc chắn chép nhầm dấu. Và cả 3 công thức đều chia cho <strong><code>2h</code></strong> (KHÔNG phải <code>h</code>)!</li>
+    <li><strong>Bẫy 5 — Sai 1 số ở cột <code>SP1/SP2</code> làm hỏng cả tam giác sai phân:</strong> Chỉ sai 1 dấu trừ ở <code>SP2</code> sẽ lan theo hình tam giác xuống toàn bộ <code>SP3..SP6</code>! Hãy dùng <strong>Casio 880 Spreadsheet</strong> để lập <code>SP1..SP4</code> rồi đối chiếu lại!</li>
+    <li><strong>Bẫy 6 — Tính sai bậc <code>n + 1</code> trong sai số nội suy:</strong> Nếu bảng có <strong>4 mốc</strong> (<code>x₀, x₁, x₂, x₃</code>) thì đa thức bậc <code>n = 3</code> ⇒ phải dùng đạo hàm cấp <strong><code>4</code></strong> (<code>M₄ / 4!</code>) và tích 4 nhân tử <code>(x−x₀)(x−x₁)(x−x₂)(x−x₃)</code>!</li>
   </ul>`,
   summaryHtml: `
     <div class="table-scroll"><table class="ppt-table full-width">
-      <thead><tr><th class="left">Loại Newton</th><th>Đổi biến</th><th>Lấy trên bảng</th><th>Cột <code>aₙ</code> của Bảng tích S</th></tr></thead>
+      <thead><tr><th class="left">Loại Newton</th><th>Đổi biến</th><th>Lấy trên bảng</th><th>Chia <code>k!</code>?</th><th>Cột <code>aₙ</code> của Bảng tích S</th></tr></thead>
       <tbody>
-        <tr><td class="left"><strong>Tiến cách đều</strong></td><td><code>t = (x − x₀)/h</code></td><td>Đường chéo chính</td><td><code>0, 1, 2, 3, …</code></td></tr>
-        <tr><td class="left"><strong>Lùi cách đều</strong></td><td><code>t = (x − xₙ)/h</code></td><td>Hàng dưới cùng</td><td><code>0, −1, −2, −3, …</code></td></tr>
-        <tr><td class="left"><strong>Mốc bất kỳ</strong></td><td>Giữ nguyên <code>x</code></td><td>Đường chéo TSP</td><td><code>x₀, x₁, x₂, …</code></td></tr>
+        <tr><td class="left"><strong>Tiến cách đều</strong></td><td><code>t = (x − x₀)/h</code></td><td>Đường chéo chính SP</td><td><strong>Có</strong> (<code>Δᵏy₀/k!</code>)</td><td><code>0, 1, 2, 3, …</code></td></tr>
+        <tr><td class="left"><strong>Lùi cách đều</strong></td><td><code>t = (x − xₙ)/h</code></td><td>Hàng cuối cùng SP</td><td><strong>Có</strong> (<code>∇ᵏyₙ/k!</code>)</td><td><code>0, −1, −2, −3, …</code></td></tr>
+        <tr><td class="left"><strong>Mốc bất kỳ (TSP)</strong></td><td>Giữ nguyên <code>x</code></td><td>Đường chéo chính TSP</td><td><strong>KHÔNG!</strong></td><td><code>x₀, x₁, x₂, …</code></td></tr>
       </tbody>
     </table></div>
-    <p><strong>Kiểm chứng bắt buộc trước khi nộp bài:</strong> Sau khi ra chính tắc <code>P(x)</code> hoặc <code>p(t)</code>, thay thử 1 mốc trong bảng (VD <code>t = 1</code> hoặc <code>x = x₁</code>) — nếu không ra đúng <code>y₁</code> thì soi lại dấu ở Bảng sai phân hoặc Bảng tích S!</p>`
+    <p><strong>Quy trình 5 bước ăn trọn 2–3đ Chương 4:</strong> (1) Soi mốc cách đều hay không để chọn đúng nhánh trên Bản đồ 10 giây → (2) Lập bảng SP (hoặc TSP), soát kỹ dấu từng ô (ô dưới trừ ô trên!) → (3) Lập cột <code>D</code> &amp; Bảng tích <code>S</code>, nhân dọc từng cột ra dạng chính tắc → (4) <strong>Thử thay ngược 1 mốc (VD <code>t = 1</code> hoặc <code>x = x₁</code>)</strong> vào đa thức vừa tìm: phải khớp đúng <code>y₁</code>! → (5) Nếu tính đạo hàm từ <code>P(t)</code>, nhớ chia <strong><code>h</code></strong>; nếu tính tại mốc, dùng đúng Cận trái/Trung tâm/Cận phải chia <strong><code>2h</code></strong>.</p>`
 };
