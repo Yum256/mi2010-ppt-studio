@@ -25,9 +25,12 @@ try {
     if (Test-Path $filePath -PathType Leaf) {
       $ext = [System.IO.Path]::GetExtension($filePath).ToLower()
       $ctx.Response.ContentType = if ($mimeTypes.ContainsKey($ext)) { $mimeTypes[$ext] } else { "application/octet-stream" }
+      $ctx.Response.Headers.Add("Cache-Control", "no-store, no-cache, must-revalidate")
       $bytes = [System.IO.File]::ReadAllBytes($filePath)
       $ctx.Response.ContentLength64 = $bytes.Length
-      $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+      if ($ctx.Request.HttpMethod -ne "HEAD") {
+        $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+      }
     } else {
       $ctx.Response.StatusCode = 404
     }
