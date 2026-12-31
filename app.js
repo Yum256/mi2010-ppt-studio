@@ -1233,7 +1233,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
             <button type="button" class="btn btn-sm btn-primary" data-tj="exams" data-topic="${t.id}">${ic('exams', 14)} Luyện tự luận (${PROBLEMS.filter(p => p.topic === t.id).length})</button>
             <button type="button" class="btn btn-sm" data-tj="lab" data-topic="${t.id}">${ic('lab', 14)} Điền bảng (${DRILLS.filter(x => x.topic === t.id).length})</button>
-            <button type="button" class="btn btn-sm" data-tj="mcq" data-topic="${t.id}">${ic('mcq', 14)} Trắc nghiệm (${MCQS.filter(q => q.topic === t.id).length})</button>
+            <button type="button" class="btn btn-sm" data-tj="mcq" data-topic="${t.id}">${ic('mcq', 14)} Nhẩm nhanh &amp; Bẫy (${MCQS.filter(q => q.topic === t.id).length})</button>
           </div>
         </article>`;
     }).join('');
