@@ -484,12 +484,188 @@ window.PPT_THEORY_DEEP['integral'] = {
     <p><strong>Quy trình 5 bước ăn trọn 2đ Tích phân số:</strong> (1) Xác định <code>a, b, n, h = (b−a)/n</code> (soát <code>n</code> chẵn với Simpson!) → (2) Lập bảng đủ <code>n + 1</code> nút <code>(xᵢ, yᵢ)</code> (giữ 7 chữ số thập phân) → (3) Nhóm rõ <code>∑<sub>lẻ</sub></code> và <code>∑<sub>chẵn trong</sub></code> rồi nhân <code>h/2</code> hoặc <code>h/3</code> → (4) Nếu có công thức <code>f</code>, tìm đúng <code>M₂</code> hoặc <code>M₄</code> (xét cả hai biên &amp; cực trị trong!) và ghi <code>ΔI ≤ …</code> → (5) Kiểm chứng chéo bằng phím <strong><code>∫</code> tích phân thật</strong> trên Casio 880!</p>`
 };
 
-// ---------- SVG CHƯƠNG 7: BÀI TOÁN CAUCHY ODE ----------
+// ---------- SVG CHƯƠNG 7: BÀI TOÁN CAUCHY ODE (8 sơ đồ quy trình & hình học trực quan) ----------
+const SVG_ODE_SLOPE_FIELD = `
+<div class="svg-box">
+<svg viewBox="0 0 680 232" width="680" height="232" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Minh họa trường hướng y'=f(x,y), quá trình bước từng đoạn h từ (x0,y0) và sự khác biệt giữa sai số cục bộ 1 bước với sai số toàn cục chồng dần">
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Chuyện gì thực sự diễn ra khi giải ODE? — Trường hướng f(x,y) &amp; Sai số chồng dần qua từng bước h</text>
+
+  <!-- Left panel: Real slope field + marching Euler steps -->
+  <rect x="18" y="34" width="330" height="186" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Axes -->
+  <line x1="34" y1="184" x2="334" y2="184" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="40" y1="40" x2="40" y2="190" stroke="#64748b" stroke-width="1.3"/>
+
+  <!-- 30 genuine slope field ticks for y' = 0.7y -->
+  <g stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" opacity="0.72">
+    <line x1="33" y1="174.2" x2="47" y2="171.8"/><line x1="33.5" y1="145.6" x2="46.5" y2="141.0"/><line x1="34" y1="116.8" x2="46" y2="110.2"/><line x1="34.5" y1="87.8" x2="45.5" y2="79.8"/><line x1="35" y1="58.7" x2="45" y2="49.5"/>
+    <line x1="88" y1="174.2" x2="102" y2="171.8"/><line x1="88.5" y1="145.6" x2="101.5" y2="141.0"/><line x1="89" y1="116.8" x2="101" y2="110.2"/><line x1="89.5" y1="87.8" x2="100.5" y2="79.8"/><line x1="90" y1="58.7" x2="100" y2="49.5"/>
+    <line x1="143" y1="174.2" x2="157" y2="171.8"/><line x1="143.5" y1="145.6" x2="156.5" y2="141.0"/><line x1="144" y1="116.8" x2="156" y2="110.2"/><line x1="144.5" y1="87.8" x2="155.5" y2="79.8"/><line x1="145" y1="58.7" x2="155" y2="49.5"/>
+    <line x1="198" y1="174.2" x2="212" y2="171.8"/><line x1="198.5" y1="145.6" x2="211.5" y2="141.0"/><line x1="199" y1="116.8" x2="211" y2="110.2"/><line x1="199.5" y1="87.8" x2="210.5" y2="79.8"/><line x1="200" y1="58.7" x2="210" y2="49.5"/>
+    <line x1="253" y1="174.2" x2="267" y2="171.8"/><line x1="253.5" y1="145.6" x2="266.5" y2="141.0"/><line x1="254" y1="116.8" x2="266" y2="110.2"/><line x1="254.5" y1="87.8" x2="265.5" y2="79.8"/><line x1="255" y1="58.7" x2="265" y2="49.5"/>
+    <line x1="308" y1="174.2" x2="322" y2="171.8"/><line x1="308.5" y1="145.6" x2="321.5" y2="141.0"/><line x1="309" y1="116.8" x2="321" y2="110.2"/><line x1="309.5" y1="87.8" x2="320.5" y2="79.8"/><line x1="310" y1="58.7" x2="320" y2="49.5"/>
+  </g>
+
+  <!-- True solution curve y = 0.65 e^(0.7x) -->
+  <polyline points="40,173.1 53.8,170.6 67.6,167.9 81.4,164.9 95.2,161.7 109,158.2 122.8,154.4 136.6,150.3 150.4,145.8 164.2,140.9 178,135.6 191.8,129.9 205.6,123.6 219.4,116.7 233.2,109.3 247,101.2 260.8,92.5 274.6,82.9 288.4,72.5 302.2,61.2 316,48.9" fill="none" stroke="#047857" stroke-width="2.5"/>
+
+  <!-- Marching Euler polyline (3 steps) -->
+  <polyline points="40,173.1 132,157.1 224,132.3 316,93.5" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+  <!-- Local vs Global vertical error bars -->
+  <line x1="132" y1="151.7" x2="132" y2="157.1" stroke="#b45309" stroke-width="2.6"/>
+  <line x1="316" y1="48.9" x2="316" y2="93.5" stroke="#dc2626" stroke-width="2.6"/>
+
+  <!-- Dots -->
+  <circle cx="40" cy="173.1" r="4.8" fill="#1d4ed8"/>
+  <circle cx="132" cy="157.1" r="4" fill="#dc2626"/>
+  <circle cx="224" cy="132.3" r="4" fill="#dc2626"/>
+  <circle cx="316" cy="93.5" r="4" fill="#dc2626"/>
+  <circle cx="316" cy="48.9" r="4" fill="#047857"/>
+
+  <!-- Labels inside plot -->
+  <text x="50" y="54" font-size="9.2" font-weight="800" fill="#64748b">Các vạch xám = trường hướng f(x,y)</text>
+  <text x="206" y="88" font-size="9.4" font-weight="800" fill="#047857" text-anchor="end">Nghiệm đúng y(x)</text>
+  <text x="234" y="150" font-size="9.2" font-weight="700" fill="#dc2626">Đường đi xấp xỉ</text>
+  <text x="311" y="75" font-size="8.8" font-weight="800" fill="#b91c1c" text-anchor="end">Sai số toàn cục</text>
+
+  <!-- X-axis ticks -->
+  <g font-family="'Roboto Mono',monospace" font-size="9.3" font-weight="700" fill="#334155" text-anchor="middle">
+    <text x="45" y="198">x₀</text>
+    <text x="132" y="198">x₁</text>
+    <text x="224" y="198">x₂</text>
+    <text x="316" y="198">x₃=X</text>
+  </g>
+  <text x="184" y="212" font-size="9" fill="#475569" text-anchor="middle">Mỗi bước đi ngang đúng khoảng h, chỉ dựa vào điểm ngay trước đó</text>
+
+  <!-- Right panel: Crystal-clear breakdown -->
+  <rect x="364" y="34" width="298" height="186" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="513" y="54" font-size="11.2" font-weight="800" fill="#1e3a8a" text-anchor="middle">3 điều cốt lõi nhìn hình là hiểu ngay</text>
+
+  <rect x="376" y="64" width="274" height="42" rx="7" fill="#fff" stroke="#93c5fd"/>
+  <text x="386" y="80" font-size="9.8" font-weight="800" fill="#1d4ed8">1. Đề cho gì?</text>
+  <text x="386" y="96" font-size="9.2" fill="#334155">1 điểm xuất phát (x₀, y₀) + "la bàn độ dốc" y′=f(x,y).</text>
+
+  <rect x="376" y="112" width="274" height="44" rx="7" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="386" y="128" font-size="9.8" font-weight="800" fill="#b45309">2. Tại sao phải bước từng đoạn nhỏ h?</text>
+  <text x="386" y="145" font-size="9.2" fill="#334155">Từ x₀ nhảy sang x₁=x₀+h → x₂ → … → X (N bước).</text>
+
+  <rect x="376" y="162" width="274" height="48" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="386" y="178" font-size="9.8" font-weight="800" fill="#b91c1c">3. Sai số cục bộ vs toàn cục?</text>
+  <text x="386" y="193" font-size="9" fill="#334155">1 bước lệch O(hᵖ⁺¹), đi N=(X−x₀)/h bước cộng dồn</text>
+  <text x="386" y="205" font-size="9" font-weight="800" fill="#b91c1c">⇒ mất 1 bậc h: toàn cục chỉ còn O(hᵖ)!</text>
+</svg>
+</div>`;
+
+const SVG_ODE_DECISION = `
+<div class="svg-box">
+<svg viewBox="0 0 680 218" width="680" height="218" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Bản đồ 10 giây phân loại bài toán Cauchy và chọn đúng thuật toán trong đề thi MI2010">
+  <defs><marker id="odeDecArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#1d4ed8"/></marker></defs>
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Bản đồ 10 giây Chương 7: Đọc đề Cauchy → Xác định CẤU TRÚC trước, PHƯƠNG PHÁP sau!</text>
+
+  <!-- Step 1: Structure row -->
+  <rect x="18" y="34" width="644" height="72" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="340" y="51" font-size="10.4" font-weight="800" fill="#334155" text-anchor="middle">BƯỚC 1 — Đề cho loại phương trình nào?</text>
+
+  <rect x="30" y="59" width="196" height="38" rx="7" fill="#eff6ff" stroke="#1d4ed8"/>
+  <text x="128" y="75" font-size="9.8" font-weight="800" fill="#1e3a8a" text-anchor="middle">A. Bậc 1: y′ = f(x, y)</text>
+  <text x="128" y="90" font-size="8.8" fill="#475569" text-anchor="middle">Chạy thẳng (chỉ dùng k₁..k₄)</text>
+
+  <rect x="242" y="59" width="196" height="38" rx="7" fill="#ecfdf5" stroke="#047857"/>
+  <text x="340" y="75" font-size="9.8" font-weight="800" fill="#065f46" text-anchor="middle">B. Bậc 2: y″ = g(x, y, y′)</text>
+  <text x="340" y="90" font-size="8.8" fill="#065f46" text-anchor="middle">Đặt z = y′ → hệ (y′=z, z′=g)</text>
+
+  <rect x="454" y="59" width="196" height="38" rx="7" fill="#fffbeb" stroke="#b45309"/>
+  <text x="552" y="75" font-size="9.8" font-weight="800" fill="#b45309" text-anchor="middle">C. Hệ 2 PT: x′=f, y′=g</text>
+  <text x="552" y="90" font-size="8.8" fill="#78350f" text-anchor="middle">Cập nhật song song (x, y) theo t</text>
+
+  <!-- Down arrow -->
+  <line x1="340" y1="106" x2="340" y2="124" stroke="#1d4ed8" stroke-width="2" marker-end="url(#odeDecArr)"/>
+
+  <!-- Step 2: 4 methods row -->
+  <rect x="18" y="128" width="644" height="78" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="340" y="145" font-size="10.4" font-weight="800" fill="#1e3a8a" text-anchor="middle">BƯỚC 2 — Áp dụng đúng phương pháp đề yêu cầu (cả A, B, C đều dùng cùng công thức!)</text>
+
+  <rect x="30" y="154" width="146" height="42" rx="7" fill="#fff" stroke="#fca5a5"/>
+  <text x="103" y="170" font-size="9.8" font-weight="800" fill="#b91c1c" text-anchor="middle">Euler HIỆN — O(h)</text>
+  <text x="103" y="186" font-size="8.8" font-family="'Roboto Mono',monospace" fill="#334155" text-anchor="middle">1 dốc đầu bước</text>
+
+  <rect x="188" y="154" width="146" height="42" rx="7" fill="#fff" stroke="#f59e0b"/>
+  <text x="261" y="170" font-size="9.8" font-weight="800" fill="#b45309" text-anchor="middle">Euler ẨN — O(h)</text>
+  <text x="261" y="186" font-size="8.8" font-family="'Roboto Mono',monospace" fill="#334155" text-anchor="middle">Rút yₖ₊₁ ở 2 vế</text>
+
+  <rect x="346" y="154" width="146" height="42" rx="7" fill="#fff" stroke="#34d399"/>
+  <text x="419" y="170" font-size="9.8" font-weight="800" fill="#065f46" text-anchor="middle">Heun (Hình thang) O(h²)</text>
+  <text x="419" y="186" font-size="8.8" font-family="'Roboto Mono',monospace" fill="#334155" text-anchor="middle">Dự báo y* → TB 2 dốc</text>
+
+  <rect x="504" y="154" width="146" height="42" rx="7" fill="#1d4ed8" stroke="#1e3a8a"/>
+  <text x="577" y="170" font-size="9.8" font-weight="800" fill="#fff" text-anchor="middle">RK4 cổ điển — O(h⁴)</text>
+  <text x="577" y="186" font-size="8.8" font-family="'Roboto Mono',monospace" fill="#dbeafe" text-anchor="middle">4 dốc (1:2:2:1)/6</text>
+</svg>
+</div>`;
+
+const SVG_EULER_EXPLICIT_VS_IMPLICIT = `
+<div class="svg-box">
+<svg viewBox="0 0 680 228" width="680" height="228" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="So sánh Euler hiện bùng nổ dao động với Euler ẩn ổn định trên phương trình cứng y' = -5y với bước h = 0.5">
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Tại sao sinh ra Euler ẨN dù cùng bậc O(h)? — Thử trên bài cứng y′ = −5y, y(0) = 1 với h = 0.5!</text>
+
+  <!-- Left: Explicit Euler explodes -->
+  <g transform="translate(18,34)">
+    <rect x="0" y="0" width="314" height="140" rx="9" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="157" y="19" font-size="10.8" font-weight="800" fill="#b91c1c" text-anchor="middle">Euler HIỆN: yₖ₊₁ = (1 − 2.5)yₖ = −1.5·yₖ</text>
+    <!-- Zero line at y=84 -->
+    <line x1="22" y1="84" x2="296" y2="84" stroke="#94a3b8" stroke-width="1.2"/>
+    <!-- Exact decay e^(-5x): (34,64) -> (116,82.4) -> (198,83.9) -> (280,84) -->
+    <polyline points="34,68 75,81 116,83 198,84 280,84" fill="none" stroke="#047857" stroke-width="2" stroke-dasharray="4 3"/>
+    <!-- Exploding zigzag: y=1 (68), y=-1.5 (106), y=+2.25 (48), y=-3.375 (118) -->
+    <polyline points="34,68 116,106 198,48 280,118" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+    <circle cx="34" cy="68" r="3.8" fill="#1d4ed8"/>
+    <circle cx="116" cy="106" r="3.8" fill="#dc2626"/>
+    <circle cx="198" cy="48" r="3.8" fill="#dc2626"/>
+    <circle cx="280" cy="118" r="3.8" fill="#dc2626"/>
+    <g font-family="'Roboto Mono',monospace" font-size="9" font-weight="800" fill="#991b1b" text-anchor="middle">
+      <text x="34" y="60">1.0</text>
+      <text x="116" y="121">−1.5</text>
+      <text x="198" y="40">+2.25</text>
+      <text x="256" y="120" text-anchor="end">−3.38!</text>
+    </g>
+    <text x="157" y="135" font-size="9.2" font-weight="700" fill="#b91c1c" text-anchor="middle">Dao động ĐẢO DẤU &amp; BÙNG NỔ ra vô cực!</text>
+  </g>
+
+  <!-- Right: Implicit Euler stays rock solid -->
+  <g transform="translate(348,34)">
+    <rect x="0" y="0" width="314" height="140" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="157" y="19" font-size="10.8" font-weight="800" fill="#065f46" text-anchor="middle">Euler ẨN: yₖ₊₁ = yₖ / (1 + 2.5) = yₖ / 3.5</text>
+    <!-- Zero line at y=112 -->
+    <line x1="22" y1="112" x2="296" y2="112" stroke="#94a3b8" stroke-width="1.2"/>
+    <!-- Exact decay e^(-5x): (34,46) -> (116,106.6) -> (198,111.5) -> (280,112) -->
+    <polyline points="34,46 62,92 116,107 198,111.5 280,112" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <!-- Implicit Euler: 1.0 (46), 0.286 (93), 0.082 (106.6), 0.023 (110.5) -->
+    <polyline points="34,46 116,93 198,106.6 280,110.5" fill="none" stroke="#047857" stroke-width="2.5"/>
+    <circle cx="34" cy="46" r="3.8" fill="#1d4ed8"/>
+    <circle cx="116" cy="93" r="3.8" fill="#047857"/>
+    <circle cx="198" cy="106.6" r="3.8" fill="#047857"/>
+    <circle cx="280" cy="110.5" r="3.8" fill="#047857"/>
+    <g font-family="'Roboto Mono',monospace" font-size="9" font-weight="800" fill="#065f46" text-anchor="middle">
+      <text x="50" y="44">1.0</text>
+      <text x="122" y="84">0.286</text>
+      <text x="198" y="98">0.082</text>
+      <text x="276" y="101">0.023</text>
+    </g>
+    <text x="157" y="133" font-size="9.2" font-weight="700" fill="#065f46" text-anchor="middle">Bám sát e⁻⁵ˣ tiến êm về 0 — KHÔNG bao giờ nổ!</text>
+  </g>
+
+  <!-- Bottom 3-step algebraic recipe for HUST exam -->
+  <rect x="18" y="184" width="644" height="34" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="340" y="205" font-size="10.1" font-weight="800" fill="#b45309" text-anchor="middle">Mẹo đi thi Euler ẨN: Viết yₖ₊₁ = yₖ + h·f(xₖ₊₁, yₖ₊₁) → chuyển hết yₖ₊₁ sang VẾ TRÁI → chia hệ số là ra công thức gọn!</text>
+</svg>
+</div>`;
+
 const SVG_EULER_VS_HEUN = `
 <div class="svg-box">
 <svg viewBox="0 0 680 218" width="680" height="218" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="So sánh hình học trên một bước [xₖ, xₖ₊₁] giữa nghiệm đúng, Euler hiện (một độ dốc trái) và Euler cải tiến Heun (trung bình hai độ dốc)">
   <defs><marker id="odeArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#b45309"/></marker></defs>
-  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Vì sao Euler hiện luôn lệch còn Euler cải tiến (Heun) bám sát đường cong nghiệm?</text>
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Hình học 1 bước [xₖ, xₖ₊₁]: Vì sao Euler hiện lệch còn Heun (Hình thang) bám sát đường cong?</text>
 
   <!-- Axes -->
   <line x1="60" y1="178" x2="620" y2="178" stroke="#64748b" stroke-width="1.4"/>
@@ -502,12 +678,12 @@ const SVG_EULER_VS_HEUN = `
   <text x="270" y="195" font-size="10.5" fill="#64748b" text-anchor="middle">bước h</text>
   <text x="420" y="195" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">xₖ₊₁ = xₖ + h</text>
 
-  <!-- True curved solution (bending sharply upward) -->
+  <!-- True curved solution -->
   <path d="M 120 152 Q 280 144 420 58" fill="none" stroke="#0f172a" stroke-width="2.6"/>
   <circle cx="420" cy="58" r="4.5" fill="#0f172a"/>
   <text x="432" y="54" font-size="10.5" font-weight="800" fill="#0f172a">Nghiệm đúng y(xₖ₊₁)</text>
 
-  <!-- Explicit Euler (shallow left tangent -> big undershoot) -->
+  <!-- Explicit Euler -->
   <line x1="120" y1="152" x2="420" y2="126" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4"/>
   <circle cx="420" cy="126" r="4.5" fill="#dc2626"/>
   <text x="432" y="130" font-size="10.2" font-weight="700" fill="#dc2626">Euler hiện yₖ* (LỆCH LỚN!)</text>
@@ -517,7 +693,7 @@ const SVG_EULER_VS_HEUN = `
   <line x1="392" y1="150" x2="444" y2="96" stroke="#b45309" stroke-width="1.9" marker-end="url(#odeArr)"/>
   <text x="450" y="106" font-size="9.3" font-weight="700" fill="#b45309">Đo lại dốc f* tại (xₖ₊₁, yₖ*)</text>
 
-  <!-- Heun / Trapezoid averaged slope -->
+  <!-- Heun averaged slope -->
   <line x1="120" y1="152" x2="420" y2="66" stroke="#047857" stroke-width="2.6"/>
   <circle cx="420" cy="66" r="4.5" fill="#047857"/>
   <text x="432" y="75" font-size="10.3" font-weight="800" fill="#065f46">Heun yₖ₊₁ (trung bình f₀ &amp; f*)</text>
@@ -525,14 +701,79 @@ const SVG_EULER_VS_HEUN = `
   <circle cx="120" cy="152" r="5" fill="#1d4ed8"/>
   <text x="108" y="148" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="end">(xₖ, yₖ)</text>
 
-  <text x="340" y="211" font-size="10" fill="#475569" text-anchor="middle">Heun (hình thang) lấy trung bình độ dốc đầu &amp; cuối đoạn → giảm sai số toàn cục từ O(h) xuống O(h²)!</text>
+  <text x="340" y="211" font-size="10" fill="#475569" text-anchor="middle">Heun = "đi nháp" bằng Euler hiện tới yₖ*, đo lại độ dốc cuối đoạn f*, rồi lấy TRUNG BÌNH 2 độ dốc → giảm sai số về O(h²)!</text>
+</svg>
+</div>`;
+
+const SVG_RK4_GEOMETRY = `
+<div class="svg-box">
+<svg viewBox="0 0 680 242" width="680" height="242" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Bản vẽ hình học 2D của 4 điểm thăm dò k1, k2, k3, k4 trong RK4 trên bài toán mẫu y'=x+y, y(0)=1, h=1">
+  <defs><marker id="odeRkGeo1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#047857"/></marker></defs>
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Nhìn tận mắt 4 phát "bắn thử" của RK4 trong mặt phẳng (x, y) — Ví dụ y′ = x + y, y(0) = 1, h = 1</text>
+
+  <!-- Plot axes (left 46..474) -->
+  <line x1="68" y1="198" x2="466" y2="198" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="90" y1="36" x2="90" y2="204" stroke="#64748b" stroke-width="1.4"/>
+  <!-- Midpoint & endpoint vertical guides -->
+  <line x1="270" y1="40" x2="270" y2="198" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <line x1="450" y1="40" x2="450" y2="198" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+
+  <!-- Exact solution curve y = 2e^x - x - 1 -->
+  <polyline points="90,176 108,173.7 126,171.1 144,168.4 162,165.3 180,162 198,158.4 216,154.5 234,150.3 252,145.8 270,140.9 288,135.7 306,130.1 324,124 342,117.6 360,110.7 378,103.4 396,95.5 414,87.2 432,78.3 450,68.8" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+
+  <!-- Probe ray 1: (0,1)->(0.5,1.5) via k1=1 -->
+  <line x1="90" y1="176" x2="270" y2="154" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <!-- Probe ray 2: (0,1)->(0.5,2.0) via k2=2 -->
+  <line x1="90" y1="176" x2="270" y2="132" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <!-- Probe ray 3: (0,1)->(1.0,3.5) via k3=2.5 -->
+  <line x1="90" y1="176" x2="450" y2="66" stroke="#b45309" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <!-- Final RK4 step: (0,1)->(1.0, 3.417) -->
+  <line x1="90" y1="176" x2="446" y2="71" stroke="#047857" stroke-width="2.8" marker-end="url(#odeRkGeo1)"/>
+
+  <!-- 4 probe points -->
+  <circle cx="90" cy="176" r="5.5" fill="#1d4ed8"/>
+  <circle cx="270" cy="154" r="5.5" fill="#1d4ed8"/>
+  <circle cx="270" cy="132" r="5.5" fill="#059669"/>
+  <circle cx="450" cy="66" r="5" fill="#b45309"/>
+  <circle cx="450" cy="70" r="4.5" fill="#047857" stroke="#fff" stroke-width="1.2"/>
+
+  <!-- Numbered badges & labels (placed in open whitespace with zero curve overlap) -->
+  <text x="80" y="172" font-size="9.8" font-weight="800" fill="#1d4ed8" text-anchor="end">① (0, 1)</text>
+  <text x="280" y="164" font-size="9.4" font-weight="800" fill="#1d4ed8">② (0.5, 1+k₁/2=1.5)</text>
+  <line x1="250" y1="100" x2="266" y2="127" stroke="#059669" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="256" y="96" font-size="9.4" font-weight="800" fill="#059669" text-anchor="end">③ (0.5, 1+k₂/2=2.0)</text>
+  <text x="444" y="54" font-size="9.2" font-weight="800" fill="#b45309" text-anchor="end">④ (1, 1+k₃=3.5)</text>
+  <line x1="406" y1="126" x2="396" y2="100" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="456" y="138" font-size="9.2" font-weight="800" fill="#0f172a" text-anchor="end">Nghiệm đúng (3.437)</text>
+
+  <!-- X axis labels -->
+  <g font-family="'Roboto Mono',monospace" font-size="10" font-weight="800" text-anchor="middle" fill="#334155">
+    <text x="90" y="213">xₖ = 0</text>
+    <text x="270" y="213">xₖ + h/2 = 0.5</text>
+    <text x="450" y="213">xₖ + h = 1</text>
+  </g>
+
+  <!-- Right summary card -->
+  <rect x="480" y="38" width="184" height="162" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="572" y="58" font-size="10.4" font-weight="800" fill="#065f46" text-anchor="middle">4 độ dốc đo được (h=1)</text>
+  <g font-family="'Roboto Mono',monospace" font-size="9.4">
+    <text x="492" y="80" fill="#1d4ed8" font-weight="800">① k₁ = 1·(0+1) = 1.0</text>
+    <text x="492" y="100" fill="#059669" font-weight="800">② k₂ = 1·(0.5+1.5)=2.0</text>
+    <text x="492" y="120" fill="#065f46" font-weight="800">③ k₃ = 1·(0.5+2.0)=2.5</text>
+    <text x="492" y="140" fill="#b45309" font-weight="800">④ k₄ = 1·(1.0+3.5)=4.5</text>
+  </g>
+  <line x1="490" y1="152" x2="654" y2="152" stroke="#a7f3d0"/>
+  <text x="572" y="169" font-size="9.4" font-weight="800" fill="#065f46" text-anchor="middle">y₁ = 1+(1+4+5+4.5)/6</text>
+  <text x="572" y="186" font-size="10.2" font-family="'Roboto Mono',monospace" font-weight="800" fill="#047857" text-anchor="middle">= 3.4167 (đúng 3.437!)</text>
+
+  <text x="340" y="233" font-size="9.6" fill="#475569" text-anchor="middle">Dù bước h = 1 cực to, RK4 chỉ lệch 0.02 so với nghiệm thật (trong khi Euler hiện ra 2.0 — lệch tới 1.44!).</text>
 </svg>
 </div>`;
 
 const SVG_RK4_SLOPES = `
 <div class="svg-box">
-<svg viewBox="0 0 680 198" width="680" height="198" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Sơ đồ 4 vị trí lấy mẫu độ dốc k₁, k₂, k₃, k₄ và trọng số 1:2:2:1 trong Runge-Kutta bậc 4 cổ điển (RK4)">
-  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Giải phẫu RK4 cổ điển: 4 lần dò độ dốc (tương tự công thức Simpson khi f chỉ phụ thuộc x!)</text>
+<svg viewBox="0 0 680 198" width="680" height="198" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Bảng công thức 4 hệ số k1, k2, k3, k4 và thanh trọng số 1:2:2:1 chia 6 của RK4 cổ điển">
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Công thức chốt RK4 cổ điển: Trọng số 1 : 2 : 2 : 1 (chính là Simpson nếu f chỉ phụ thuộc x!)</text>
 
   <!-- Step interval axis -->
   <line x1="70" y1="108" x2="610" y2="108" stroke="#64748b" stroke-width="2"/>
@@ -540,7 +781,7 @@ const SVG_RK4_SLOPES = `
   <circle cx="340" cy="108" r="5" fill="#047857"/>
   <circle cx="570" cy="108" r="5" fill="#b45309"/>
   <text x="110" y="126" font-size="10.8" font-weight="800" fill="#1d4ed8" text-anchor="middle">xₖ</text>
-  <text x="340" y="126" font-size="10.8" font-weight="800" fill="#065f46" text-anchor="middle">xₖ + h/2 (giữa đoạn)</text>
+  <text x="340" y="126" font-size="10.8" font-weight="800" fill="#065f46" text-anchor="middle">xₖ + h/2 (giữa đoạn — đo 2 lần!)</text>
   <text x="570" y="126" font-size="10.8" font-weight="800" fill="#b45309" text-anchor="middle">xₖ + h</text>
 
   <!-- 4 Slope cards -->
@@ -575,138 +816,217 @@ const SVG_RK4_SLOPES = `
     <rect x="436" y="0" width="86" height="28" rx="5" fill="#b45309"/>
     <text x="479" y="18" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">1/6 · k₄</text>
   </g>
-  <text x="340" y="188" font-size="10" fill="#475569" text-anchor="middle">Chú ý: Ở k₂, k₃, k₄, hệ số h ĐÃ nằm trong từng kᵢ ⇒ công thức cộng cuối chỉ là yₖ₊₁ = yₖ + (k₁+2k₂+2k₃+k₄)/6 (KHÔNG nhân thêm h!).</text>
+  <text x="340" y="188" font-size="10" fill="#475569" text-anchor="middle">Chú ý: Hệ số h ĐÃ nằm trong từng kᵢ ⇒ công thức cộng cuối chỉ là yₖ₊₁ = yₖ + (k₁+2k₂+2k₃+k₄)/6 (KHÔNG nhân thêm h!).</text>
 </svg>
 </div>`;
 
-const SVG_ODE_ORDER2_REDUCTION = `
+const SVG_ODE_COUPLED_LANES = `
 <div class="svg-box">
-<svg viewBox="0 0 680 182" width="680" height="182" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Sơ đồ hạ bậc phương trình vi phân cấp 2 thành hệ 2 phương trình cấp 1 ghép đôi (kᵢ, lᵢ)">
-  <defs><marker id="rkArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#047857"/></marker></defs>
-  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Quy tắc hạ bậc ODE cấp 2 → Hệ 2 PT cấp 1 (Cực kỳ hay gặp trong đề CK!)</text>
+<svg viewBox="0 0 680 248" width="680" height="248" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Sơ đồ hạ bậc ODE cấp 2 thành hệ 2 làn song song (y vị trí dùng k, z vận tốc dùng l) chạy thực tế trên CK 2025.1 C5">
+  <defs><marker id="odeLaneArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#047857"/></marker></defs>
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Vì sao ODE cấp 2 phải tính SONG SONG từng cặp (kᵢ, lᵢ)? — Chạy số thật CK 2025.1 Đ1 C5 (h = 0.2)</text>
 
-  <!-- Original ODE -->
-  <rect x="22" y="46" width="180" height="72" rx="9" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
-  <text x="112" y="69" font-size="11.2" font-weight="800" fill="#1e3a8a" text-anchor="middle">PT cấp 2 ban đầu</text>
-  <text x="112" y="90" font-size="10.4" font-family="'Roboto Mono',monospace" fill="#0f172a" text-anchor="middle">y″ = g(x, y, y′)</text>
-  <text x="112" y="107" font-size="9.5" fill="#475569" text-anchor="middle">y(x₀) = y₀,  y′(x₀) = z₀</text>
+  <!-- Top physics bridge -->
+  <rect x="18" y="34" width="644" height="36" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="340" y="56" font-size="10.3" font-weight="800" fill="#1e3a8a" text-anchor="middle">Trực giác vật lý: y = Vị trí (y′ = z → dùng k)  •  z = Vận tốc (z′ = y″ = g → dùng l)  ⇒  y″ = y′x + x − 1  thành  y′=z, z′=zx+x−1</text>
 
-  <line x1="202" y1="82" x2="232" y2="82" stroke="#047857" stroke-width="2" marker-end="url(#rkArr)"/>
-  <text x="217" y="72" font-size="9.2" font-weight="800" fill="#065f46" text-anchor="middle">z = y′</text>
+  <!-- 4 lockstep stages + merge -->
+  <!-- Stage 1 -->
+  <rect x="18" y="84" width="118" height="106" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="77" y="101" font-size="10" font-weight="800" fill="#1e3a8a" text-anchor="middle">Tầng 1 (x=1.0)</text>
+  <text x="77" y="116" font-size="8.6" font-family="'Roboto Mono',monospace" fill="#475569" text-anchor="middle">y=1, z=0</text>
+  <rect x="26" y="124" width="102" height="24" rx="5" fill="#dbeafe"/>
+  <text x="77" y="140" font-size="9.4" font-family="'Roboto Mono',monospace" font-weight="800" fill="#1e3a8a" text-anchor="middle">k₁ = 0.0000</text>
+  <rect x="26" y="154" width="102" height="24" rx="5" fill="#fef3c7"/>
+  <text x="77" y="170" font-size="9.4" font-family="'Roboto Mono',monospace" font-weight="800" fill="#b45309" text-anchor="middle">l₁ = 0.0000</text>
 
-  <!-- Coupled 1st order system -->
-  <rect x="236" y="42" width="206" height="80" rx="9" fill="#ecfdf5" stroke="#047857" stroke-width="1.7"/>
-  <text x="339" y="62" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">Hệ 2 PT bậc 1 tương đương</text>
-  <text x="339" y="83" font-size="10.4" font-family="'Roboto Mono',monospace" fill="#1d4ed8" text-anchor="middle">y′ = f(x, y, z) = z</text>
-  <text x="339" y="103" font-size="10.4" font-family="'Roboto Mono',monospace" fill="#b45309" text-anchor="middle">z′ = g(x, y, z)</text>
-  <text x="339" y="116" font-size="9.2" fill="#475569" text-anchor="middle">Điều kiện: (x₀, y₀, z₀)</text>
+  <line x1="136" y1="137" x2="152" y2="137" stroke="#047857" stroke-width="1.8" marker-end="url(#odeLaneArr)"/>
 
-  <line x1="442" y1="82" x2="468" y2="82" stroke="#047857" stroke-width="2" marker-end="url(#rkArr)"/>
+  <!-- Stage 2 -->
+  <rect x="156" y="84" width="118" height="106" rx="8" fill="#f8fafc" stroke="#047857" stroke-width="1.5"/>
+  <text x="215" y="101" font-size="10" font-weight="800" fill="#065f46" text-anchor="middle">Tầng 2 (x=1.1)</text>
+  <text x="215" y="116" font-size="8.4" font-family="'Roboto Mono',monospace" fill="#475569" text-anchor="middle">y+k₁/2, z+l₁/2</text>
+  <rect x="164" y="124" width="102" height="24" rx="5" fill="#dbeafe"/>
+  <text x="215" y="140" font-size="9.4" font-family="'Roboto Mono',monospace" font-weight="800" fill="#1e3a8a" text-anchor="middle">k₂ = 0.0000</text>
+  <rect x="164" y="154" width="102" height="24" rx="5" fill="#fef3c7"/>
+  <text x="215" y="170" font-size="9.4" font-family="'Roboto Mono',monospace" font-weight="800" fill="#b45309" text-anchor="middle">l₂ = 0.0200</text>
 
-  <!-- Coupled slopes -->
-  <rect x="472" y="42" width="186" height="80" rx="9" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
-  <text x="565" y="62" font-size="10.8" font-weight="800" fill="#b45309" text-anchor="middle">Cập nhật SONG SONG</text>
-  <text x="565" y="82" font-size="10" font-family="'Roboto Mono',monospace" fill="#1d4ed8" text-anchor="middle">kᵢ = h·f(x, y, z) → Δy</text>
-  <text x="565" y="100" font-size="10" font-family="'Roboto Mono',monospace" fill="#b45309" text-anchor="middle">lᵢ = h·g(x, y, z) → Δz</text>
-  <text x="565" y="115" font-size="9.1" fill="#475569" text-anchor="middle">Bước sau dùng (y+k/2, z+l/2)</text>
+  <line x1="274" y1="137" x2="290" y2="137" stroke="#047857" stroke-width="1.8" marker-end="url(#odeLaneArr)"/>
 
-  <rect x="48" y="138" width="584" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="340" y="158" font-size="10.2" font-weight="700" fill="#334155" text-anchor="middle">Với hệ (x′, y′) như CK 2025.2 Đ1 C4: y và z đơn giản đổi tên thành x và y (biến độc lập là t) — hoàn toàn cùng 1 cơ chế!</text>
+  <!-- Stage 3 -->
+  <rect x="294" y="84" width="118" height="106" rx="8" fill="#f8fafc" stroke="#047857" stroke-width="1.5"/>
+  <text x="353" y="101" font-size="10" font-weight="800" fill="#065f46" text-anchor="middle">Tầng 3 (x=1.1)</text>
+  <text x="353" y="116" font-size="8.4" font-family="'Roboto Mono',monospace" fill="#475569" text-anchor="middle">y=1, z=0.01</text>
+  <rect x="302" y="124" width="102" height="24" rx="5" fill="#dbeafe"/>
+  <text x="353" y="140" font-size="9.4" font-family="'Roboto Mono',monospace" font-weight="800" fill="#1e3a8a" text-anchor="middle">k₃ = 0.0020</text>
+  <rect x="302" y="154" width="102" height="24" rx="5" fill="#fef3c7"/>
+  <text x="353" y="170" font-size="9.4" font-family="'Roboto Mono',monospace" font-weight="800" fill="#b45309" text-anchor="middle">l₃ = 0.0222</text>
+
+  <line x1="412" y1="137" x2="428" y2="137" stroke="#047857" stroke-width="1.8" marker-end="url(#odeLaneArr)"/>
+
+  <!-- Stage 4 -->
+  <rect x="432" y="84" width="118" height="106" rx="8" fill="#f8fafc" stroke="#b45309" stroke-width="1.5"/>
+  <text x="491" y="101" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle">Tầng 4 (x=1.2)</text>
+  <text x="491" y="116" font-size="8.3" font-family="'Roboto Mono',monospace" fill="#475569" text-anchor="middle">y+k₃, z+l₃</text>
+  <rect x="440" y="124" width="102" height="24" rx="5" fill="#dbeafe"/>
+  <text x="491" y="140" font-size="9.2" font-family="'Roboto Mono',monospace" font-weight="800" fill="#1e3a8a" text-anchor="middle">k₄ = 0.00444</text>
+  <rect x="440" y="154" width="102" height="24" rx="5" fill="#fef3c7"/>
+  <text x="491" y="170" font-size="9.2" font-family="'Roboto Mono',monospace" font-weight="800" fill="#b45309" text-anchor="middle">l₄ = 0.04533</text>
+
+  <line x1="550" y1="137" x2="564" y2="137" stroke="#047857" stroke-width="1.8" marker-end="url(#odeLaneArr)"/>
+
+  <!-- Final merge -->
+  <rect x="568" y="84" width="96" height="106" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+  <text x="616" y="102" font-size="9.8" font-weight="800" fill="#065f46" text-anchor="middle">Cập nhật</text>
+  <text x="616" y="116" font-size="8.4" fill="#065f46" text-anchor="middle">(1:2:2:1)/6</text>
+  <rect x="574" y="124" width="84" height="24" rx="5" fill="#1d4ed8"/>
+  <text x="616" y="140" font-size="8.8" font-family="'Roboto Mono',monospace" font-weight="800" fill="#fff" text-anchor="middle">y₁=1.00141</text>
+  <rect x="574" y="154" width="84" height="24" rx="5" fill="#b45309"/>
+  <text x="616" y="170" font-size="8.8" font-family="'Roboto Mono',monospace" font-weight="800" fill="#fff" text-anchor="middle">z₁=0.02162</text>
+
+  <!-- Bottom rule -->
+  <rect x="18" y="202" width="644" height="34" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="340" y="223" font-size="9.9" font-weight="800" fill="#b91c1c" text-anchor="middle">QUY TẮC BẮT BUỘC: Tính xong CẢ CẶP (k₁, l₁) mới sang Tầng 2! (Tuyệt đối KHÔNG tính hết k₁..k₄ trước rồi mới tính l!)</text>
+</svg>
+</div>`;
+
+const SVG_ODE_FLOWCHART = `
+<div class="svg-box">
+<svg viewBox="0 0 680 184" width="680" height="184" font-family="Inter, 'Segoe UI', system-ui, sans-serif" role="img" aria-label="Sơ đồ khối chuẩn đi thi giải bài toán Cauchy y' = f(x,y) trên [x0, X] bằng RK4 hoặc Heun">
+  <defs><marker id="odeFlowArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#1d4ed8"/></marker></defs>
+  <text x="340" y="20" font-size="12.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Mẫu Sơ đồ khối ăn trọn điểm câu thuật toán (CK 2022.1 C6 &amp; CK 2023.2 C6b)</text>
+
+  <!-- Start -->
+  <rect x="16" y="46" width="76" height="36" rx="18" fill="#1d4ed8"/>
+  <text x="54" y="68" font-size="10.2" font-weight="800" fill="#fff" text-anchor="middle">Bắt đầu</text>
+  <line x1="92" y1="64" x2="108" y2="64" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#odeFlowArr)"/>
+
+  <!-- Input -->
+  <polygon points="118,44 234,44 224,84 108,84" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="171" y="61" font-size="9.4" font-weight="800" fill="#1e3a8a" text-anchor="middle">Nhập x₀, y₀, X, h</text>
+  <text x="171" y="75" font-size="9" fill="#334155" text-anchor="middle">và hàm f(x, y)</text>
+  <line x1="229" y1="64" x2="245" y2="64" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#odeFlowArr)"/>
+
+  <!-- Init -->
+  <rect x="248" y="44" width="114" height="40" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="305" y="61" font-size="9.2" font-family="'Roboto Mono',monospace" font-weight="700" fill="#0f172a" text-anchor="middle">x=x₀; y=y₀;</text>
+  <text x="305" y="75" font-size="9.2" font-family="'Roboto Mono',monospace" fill="#334155" text-anchor="middle">In (x, y)</text>
+  <line x1="362" y1="64" x2="378" y2="64" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#odeFlowArr)"/>
+
+  <!-- Condition diamond -->
+  <polygon points="434,38 488,64 434,90 380,64" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+  <text x="434" y="67" font-size="9.8" font-weight="800" fill="#b45309" text-anchor="middle">x &lt; X ?</text>
+
+  <!-- False -> End -->
+  <line x1="488" y1="64" x2="578" y2="64" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#odeFlowArr)"/>
+  <text x="530" y="57" font-size="9.2" font-weight="800" fill="#b91c1c" text-anchor="middle">Sai (dừng)</text>
+  <rect x="582" y="46" width="82" height="36" rx="18" fill="#047857"/>
+  <text x="623" y="68" font-size="10.2" font-weight="800" fill="#fff" text-anchor="middle">Kết thúc</text>
+
+  <!-- True -> Process body below -->
+  <line x1="434" y1="90" x2="434" y2="112" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#odeFlowArr)"/>
+  <text x="448" y="105" font-size="9.2" font-weight="800" fill="#047857">Đúng</text>
+
+  <!-- Body box -->
+  <rect x="232" y="116" width="408" height="56" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+  <text x="436" y="135" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">• Nếu RK4: Tính k₁, k₂, k₃, k₄ → y ← y + (k₁+2k₂+2k₃+k₄)/6</text>
+  <text x="436" y="150" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">• Nếu Heun: y* = y + h·f(x,y) → y ← y + (h/2)[f(x,y) + f(x+h, y*)]</text>
+  <text x="436" y="165" font-size="9.2" font-family="'Roboto Mono',monospace" fill="#1e3a8a" text-anchor="middle">Cập nhật: x ← x + h;  In (x, y)</text>
+
+  <!-- Loop back arrow -->
+  <path d="M 232 144 L 184 144 L 184 102 L 404 102 L 404 79" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#odeFlowArr)"/>
+  <text x="202" y="134" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="middle">Lặp lại</text>
 </svg>
 </div>`;
 
 window.PPT_THEORY_DEEP['ode'] = {
   essence: `
-    <p><strong>Xuất hiện ở 11/12 đề cuối kỳ!</strong> Cho phương trình vi phân <code>y' = f(x, y)</code> kèm điều kiện ban đầu <code>y(x₀) = y₀</code> (gọi là <strong>bài toán Cauchy / bài toán giá trị ban đầu</strong> — khác với bài toán biên cho điều kiện ở 2 đầu <code>a, b</code>). Đa số phương trình phi tuyến thực tế (như <code>y' = 0.12x² + 1.15xy − 2.06y²</code> ở CK 2021.2) không giải được bằng tay.</p>
-    <p><strong>Hình ảnh trực giác:</strong> Hãy tưởng tượng bạn đang đi trong sương mù trên đường cong nghiệm <code>y(x)</code>. Bạn không nhìn thấy cả con đường, chỉ có một <em>chiếc la bàn</em> báo độ dốc tiếp tuyến <code>f(x, y)</code> tại đúng vị trí bạn đứng. Mỗi phương pháp chỉ khác nhau ở cách <strong>thăm dò la bàn</strong> trước khi bước đi một khoảng ngang <code>h</code>!</p>
-    <p><strong>Phân biệt 2 loại sai số (rất hay hỏi lý thuyết!):</strong></p>
-    <ul>
-      <li><strong>Sai số cụt cục bộ (1 bước):</strong> Sai lệch phát sinh trong <em>đúng một bước</em> <code>xₖ → xₖ₊₁</code> (giả sử đầu bước <code>yₖ</code> chính xác).</li>
-      <li><strong>Sai số toàn cục (tích lũy đến cuối đoạn <code>X</code>):</strong> Vì ta phải đi <code>N = (X − x₀)/h</code> bước nên sai số cộng dồn làm <strong>mất đi 1 bậc của <code>h</code></strong>! Cụ thể: cục bộ <code>O(hᵖ⁺¹)</code> ⇒ toàn cục <strong><code>O(hᵖ)</code></strong>.</li>
-    </ul>
+    <p><strong>Xuất hiện ở 11/12 đề cuối kỳ (gần như chắc chắn 2đ!).</strong> Bài toán Cauchy cho bạn đúng 2 dữ kiện: <em>một điểm xuất phát</em> <code>y(x₀) = y₀</code> và <em>quy luật độ dốc tại mọi vị trí</em> <code>y' = f(x, y)</code>, rồi hỏi: <em>"Khi đi tới <code>x = X</code>, đường cong nghiệm <code>y(X)</code> có giá trị bằng bao nhiêu?"</em></p>
+    <p>Vì đa số phương trình phi tuyến (như <code>y' = 0.12x² + 1.15xy − 2.06y²</code> hay <code>y'' = −√(xy)cos(y+y')</code>) <strong>không thể giải ra công thức đóng</strong>, ta buộc phải chia quãng đường <code>[x₀; X]</code> thành <code>N</code> bước nhỏ đều nhau <code>h</code> và <strong>dò đường đi từng bước một</strong>:</p>
+    ${SVG_ODE_SLOPE_FIELD}
+    <p><strong>Toàn bộ Chương 7 chỉ xoay quanh 2 câu hỏi cực rõ:</strong> (1) Đề cho PT bậc 1, bậc 2 hay hệ 2 PT? và (2) Mỗi bước <code>h</code> ta dò độ dốc bao nhiêu lần (1 lần → <strong>Euler</strong>, 2 lần → <strong>Heun</strong>, 4 lần → <strong>RK4</strong>)?</p>
+    ${SVG_ODE_DECISION}
   `,
   mechanics: `
-    <h4>1. Bốn phương pháp kinh điển — Công thức, Nguồn gốc &amp; Bậc chính xác</h4>
+    <h4>1. So sánh trực diện 4 phương pháp trên CÙNG 1 bài toán mẫu: <code>y' = y, y(0) = 1</code></h4>
+    <p>Trước khi học công thức, hãy xem cả 4 phương pháp cùng chạy từ <code>x = 0</code> đến <code>x = 1</code> (bước <code>h = 0.2</code>, 5 bước) để tìm nghiệm đúng <code>y(1) = e ≈ 2.7182818</code> — bạn sẽ thấy ngay sự chênh lệch khổng lồ giữa <code>O(h)</code>, <code>O(h²)</code> và <code>O(h⁴)</code>:</p>
+    <div class="table-scroll"><table class="ppt-table full-width">
+      <thead><tr><th>x</th><th>Nghiệm đúng eˣ</th><th>Euler hiện O(h)</th><th>Euler ẩn O(h)</th><th>Heun O(h²)</th><th>RK4 O(h⁴)</th></tr></thead>
+      <tbody>
+        <tr><td>0.2</td><td>1.2214028</td><td>1.2000000</td><td>1.2500000</td><td>1.2200000</td><td>1.2214000</td></tr>
+        <tr><td>0.6</td><td>1.8221188</td><td>1.7280000</td><td>1.9531250</td><td>1.8158480</td><td>1.8221065</td></tr>
+        <tr><td>1.0</td><td><strong>2.7182818</strong></td><td>2.4883200</td><td>3.0517578</td><td>2.7027082</td><td><strong>2.7182511</strong></td></tr>
+        <tr class="sum-row"><td>Sai số tại x=1</td><td>0</td><td>0.22996</td><td>0.33348</td><td>0.01557 (gấp 15×!)</td><td><strong>0.000031 (gấp 7 500×!)</strong></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>2. Euler hiện vs Euler ẩn — Hiểu rõ vì sao cần Euler ẩn (CK 2023.2 C6a)</h4>
+    <ul>
+      <li><strong>Euler hiện (Explicit Euler):</strong> Từ Taylor bậc 1 <code>y(xₖ + h) ≈ y(xₖ) + h·y'(xₖ)</code> ⇒ <strong><code>yₖ₊₁ = yₖ + h·f(xₖ, yₖ)</code></strong>. Chỉ nhìn độ dốc ở <em>đầu bước</em> rồi đi thẳng nên rất dễ lệch hoặc <strong>dao động bùng nổ</strong> nếu bước <code>h</code> hơi lớn trên phương trình giảm nhanh ("cứng").</li>
+      <li><strong>Euler ẩn (Implicit / Backward Euler):</strong> Lấy độ dốc ở <em>cuối bước</em> ⇒ <strong><code>yₖ₊₁ = yₖ + h·f(xₖ₊₁, yₖ₊₁)</code></strong>. Dù sai số toàn cục vẫn là <strong><code>O(h)</code></strong> (KHÔNG phải <code>O(h²)</code>!), Euler ẩn <strong>ổn định tuyệt đối (A-stable)</strong> — nhìn ngay sự khác biệt trên <code>y' = −5y</code> với <code>h = 0.5</code>:</li>
+    </ul>
+    ${SVG_EULER_EXPLICIT_VS_IMPLICIT}
+    <p><strong>Ví dụ chạy tay Euler ẩn (CK 2023.2 Đ1 C6a):</strong> <code>y' = x(y + 1), y(1) = 3, h = 0.1</code> — tính <code>y(1.1), y(1.2)</code>:</p>
+    <div class="step-calc">
+      Viết công thức ẩn: <code>yₖ₊₁ = yₖ + h·xₖ₊₁(yₖ₊₁ + 1)</code> → gom <code>yₖ₊₁</code> sang trái: <code>(1 − h·xₖ₊₁)yₖ₊₁ = yₖ + h·xₖ₊₁</code><br>
+      ⇒ <strong><code>yₖ₊₁ = (yₖ + h·xₖ₊₁) / (1 − h·xₖ₊₁)</code></strong><br>
+      • <code>k = 0 (x₁ = 1.1)</code>: <code>y(1.1) = (3 + 0.1·1.1) / (1 − 0.1·1.1) = 3.11 / 0.89 = <strong>3.4943820</strong></code><br>
+      • <code>k = 1 (x₂ = 1.2)</code>: <code>y(1.2) = (3.4943820 + 0.12) / 0.88 = <strong>4.1072523</strong></code>
+    </div>
+
+    <h4>3. Euler cải tiến / Hình thang (Heun) — Cơ chế "Dự báo nháp → Hiệu chỉnh"</h4>
+    <p>Thay vì chỉ tin độ dốc đầu đoạn <code>f₀ = f(xₖ, yₖ)</code>, ta dùng Euler hiện để <strong>bước nháp</strong> tới cuối đoạn <code>(xₖ₊₁, yₖ*)</code>, đo độ dốc cuối đoạn <code>f* = f(xₖ₊₁, yₖ*)</code>, rồi quay về <code>(xₖ, yₖ)</code> bước thật bằng <strong>trung bình cộng hai độ dốc <code>(f₀ + f*)/2</code></strong>!</p>
     ${SVG_EULER_VS_HEUN}
-    <ol>
-      <li><strong>Euler hiện (Explicit Euler) — Cục bộ <code>O(h²)</code>, Toàn cục <code>O(h)</code>:</strong> Từ Taylor bậc 1 <code>y(xₖ + h) ≈ y(xₖ) + h·y'(xₖ)</code>:
-        <div class="eq-line"><code>yₖ₊₁ = yₖ + h · f(xₖ, yₖ)</code></div>
-        Nhanh nhất (1 lần tính <code>f</code>/bước) nhưng kém chính xác nhất và dễ "bắn vọt" khi độ cong lớn hoặc bước <code>h</code> chưa đủ nhỏ.
-      </li>
-      <li><strong>Euler ẩn (Implicit / Backward Euler) — Cục bộ <code>O(h²)</code>, Toàn cục <code>O(h)</code>:</strong> Lấy đạo hàm tại <em>cuối bước</em> <code>(xₖ₊₁, yₖ₊₁)</code>:
-        <div class="eq-line"><code>yₖ₊₁ = yₖ + h · f(xₖ₊₁, yₖ₊₁)</code></div>
-        Chú ý <strong>bậc toàn cục của Euler ẩn vẫn là <code>O(h)</code></strong> (KHÔNG phải <code>O(h²)</code>!) — sức mạnh thật sự của nó là <strong>tính ổn định vượt trội (A-stable)</strong> trên các phương trình "cứng" (stiff ODEs) nơi Euler hiện dao động bùng nổ! Do <code>yₖ₊₁</code> nằm ở cả 2 vế nên ta phải biến đổi đại số giải ra <code>yₖ₊₁</code> (nếu tuyến tính) hoặc lặp điểm bất động.
-      </li>
-      <li><strong>Euler cải tiến / Hình thang (Heun — Dự báo–Hiệu chỉnh) — Cục bộ <code>O(h³)</code>, Toàn cục <code>O(h²)</code>:</strong> Lấy tích phân hình thang của <code>y'</code> trên <code>[xₖ, xₖ₊₁]</code> cho <code>yₖ₊₁ ≈ yₖ + (h/2)[f(xₖ, yₖ) + f(xₖ₊₁, yₖ₊₁)]</code>. Vì chưa biết <code>yₖ₊₁</code> bên vế phải, ta <em>dự báo</em> tạm nó bằng Euler hiện <code>yₖ*</code> rồi <em>hiệu chỉnh</em> lại:
-        <div class="step-calc">
-          • Dự báo: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>yₖ* = yₖ + h · f(xₖ, yₖ)</strong><br>
-          • Hiệu chỉnh: &nbsp; <strong>yₖ₊₁ = yₖ + (h/2) · [ f(xₖ, yₖ) + f(xₖ₊₁, yₖ*) ]</strong>
-        </div>
-      </li>
-      <li><strong>Runge–Kutta bậc 4 cổ điển (RK4) — Cục bộ <code>O(h⁵)</code>, Toàn cục <code>O(h⁴)</code>:</strong> Thăm dò 4 độ dốc rồi lấy trung bình có trọng số <code>1 : 2 : 2 : 1</code> chia 6. Khớp khai triển Taylor đến tận số hạng <code>h⁴</code>! Khi giảm <code>h</code> đi một nửa, sai số RK4 giảm đi <strong>2⁴ = 16 LẦN</strong>!</li>
-    </ol>
+    <div class="step-calc">
+      • <strong>Bước nháp (Dự báo):</strong> &nbsp; <code>yₖ* = yₖ + h · f(xₖ, yₖ)</code><br>
+      • <strong>Bước thật (Hiệu chỉnh):</strong> &nbsp; <code>yₖ₊₁ = yₖ + (h/2) · [ f(xₖ, yₖ) + f(<strong>xₖ₊₁</strong>, yₖ*) ]</code> &nbsp; <em>(bậc toàn cục <strong>O(h²)</strong>!)</em>
+    </div>
+    <p><strong>Ví dụ chạy tay Heun trên hệ 2 PT (CK 2025.2 Đ1 C4, bước <code>k = 0</code>):</strong> <code>x' = t + x + y, y' = xy + 2x + 1</code> với <code>x(1) = 2, y(1) = −2, h = 0.1</code>:</p>
+    <div class="step-calc emerald">
+      • Tại <code>t₀ = 1</code>: <code>f₀ = 1 + 2 − 2 = 1</code>; &nbsp; <code>g₀ = 2(−2) + 4 + 1 = 1</code><br>
+      • Dự báo (Euler hiện): <code>x₀* = 2 + 0.1(1) = 2.1</code>; &nbsp; <code>y₀* = −2 + 0.1(1) = −1.9</code><br>
+      • Đo lại dốc tại <strong><code>t₁ = 1.1</code></strong> (KHÔNG giữ <code>t = 1</code>!): <code>f* = 1.1 + 2.1 − 1.9 = 1.3</code>; &nbsp; <code>g* = 2.1(−1.9) + 4.2 + 1 = 1.21</code><br>
+      • Hiệu chỉnh: <code>x₁ = 2 + 0.05(1 + 1.3) = <strong>2.1150000</strong></code>; &nbsp; <code>y₁ = −2 + 0.05(1 + 1.21) = <strong>−1.8895000</strong></code>
+    </div>
+
+    <h4>4. Runge–Kutta bậc 4 cổ điển (RK4) — Nhìn tận mắt 4 lần dò độ dốc k₁, k₂, k₃, k₄</h4>
+    <p>Heun chỉ sửa 1 lần ở cuối đoạn nên đạt <code>O(h²)</code>. RK4 đi xa hơn: nó thực hiện <strong>4 phát bắn thăm dò</strong> (1 ở đầu đoạn, 2 lần tinh chỉnh ngay giữa đoạn <code>xₖ + h/2</code>, 1 ở cuối đoạn), rồi gộp trọng số <code>1 : 2 : 2 : 1</code> chia 6 để khớp chuỗi Taylor tới tận <code>h⁴</code>!</p>
+    ${SVG_RK4_GEOMETRY}
     ${SVG_RK4_SLOPES}
     <div class="eq-line"><code>k₁ = h·f(xₖ, yₖ) &nbsp;|&nbsp; k₂ = h·f(xₖ+h/2, yₖ+k₁/2) &nbsp;|&nbsp; k₃ = h·f(xₖ+h/2, yₖ+k₂/2) &nbsp;|&nbsp; k₄ = h·f(xₖ+h, yₖ+k₃) &nbsp;⇒&nbsp; yₖ₊₁ = yₖ + (k₁+2k₂+2k₃+k₄)/6</code></div>
 
-    <h4>2. Hạ bậc ODE cấp 2 &amp; Giải hệ 2 phương trình song song</h4>
-    ${SVG_ODE_ORDER2_REDUCTION}
-    <p>Viết cụ thể trọn bộ 8 đại lượng cho <strong>RK4 bậc 2 / hệ 2D</strong> (chú ý <code>y</code> ghép với <code>k</code>, <code>z</code> ghép với <code>l</code>, tính song song theo từng chỉ số <code>1 → 2 → 3 → 4</code>!):</p>
+    <h4>5. Hạ bậc ODE cấp 2 (y″ = g(x, y, y′)) &amp; Quy trình chạy song song 4 tầng (CK 2025.1 C5)</h4>
+    <p>Tại sao chỉ cần đặt <strong><code>z = y'</code></strong> là giải được mọi PT vi phân cấp 2? Hãy nghĩ theo vật lý: biết <em>gia tốc</em> <code>y''</code>, muốn tìm <em>vị trí</em> <code>y</code> ta phải theo dõi song song <strong>vận tốc <code>z = y'</code></strong>! Lúc này 1 PT cấp 2 tách thành hệ 2 PT cấp 1 ghép đôi — và trong RK4 ta phải tính <strong>đồng thời từng cặp <code>(kᵢ, lᵢ)</code> theo từng tầng 1 → 2 → 3 → 4</strong>:</p>
+    ${SVG_ODE_COUPLED_LANES}
     <div class="step-calc emerald">
-      • <code>k₁ = h·f(xₖ, yₖ, zₖ)</code>; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>l₁ = h·g(xₖ, yₖ, zₖ)</code><br>
-      • <code>k₂ = h·f(xₖ+h/2, yₖ+k₁/2, zₖ+l₁/2)</code>; &nbsp; <code>l₂ = h·g(xₖ+h/2, yₖ+k₁/2, zₖ+l₁/2)</code><br>
-      • <code>k₃ = h·f(xₖ+h/2, yₖ+k₂/2, zₖ+l₂/2)</code>; &nbsp; <code>l₃ = h·g(xₖ+h/2, yₖ+k₂/2, zₖ+l₂/2)</code><br>
-      • <code>k₄ = h·f(xₖ+h, yₖ+k₃, zₖ+l₃)</code>; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>l₄ = h·g(xₖ+h, yₖ+k₃, zₖ+l₃)</code><br>
-      ⇒ <strong><code>yₖ₊₁ = yₖ + (k₁+2k₂+2k₃+k₄)/6</code></strong>; &nbsp;&nbsp; <strong><code>zₖ₊₁ = zₖ + (l₁+2l₂+2l₃+l₄)/6</code></strong>
+      • <strong>Tầng 1:</strong> <code>k₁ = h·f(xₖ, yₖ, zₖ)</code>; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>l₁ = h·g(xₖ, yₖ, zₖ)</code><br>
+      • <strong>Tầng 2:</strong> <code>k₂ = h·f(xₖ+h/2, yₖ+k₁/2, zₖ+l₁/2)</code>; &nbsp; <code>l₂ = h·g(xₖ+h/2, yₖ+k₁/2, zₖ+l₁/2)</code><br>
+      • <strong>Tầng 3:</strong> <code>k₃ = h·f(xₖ+h/2, yₖ+k₂/2, zₖ+l₂/2)</code>; &nbsp; <code>l₃ = h·g(xₖ+h/2, yₖ+k₂/2, zₖ+l₂/2)</code><br>
+      • <strong>Tầng 4:</strong> <code>k₄ = h·f(xₖ+h, yₖ+k₃, zₖ+l₃)</code>; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>l₄ = h·g(xₖ+h, yₖ+k₃, zₖ+l₃)</code><br>
+      ⇒ <strong><code>yₖ₊₁ = yₖ + (k₁+2k₂+2k₃+k₄)/6</code></strong> &nbsp;|&nbsp; <strong><code>zₖ₊₁ = zₖ + (l₁+2l₂+2l₃+l₄)/6</code></strong>
     </div>
 
-    <h4>3. Ba ví dụ chạy tay khớp 100% đề thật (mỗi dạng 1 bước mẫu!)</h4>
-    <ul>
-      <li><strong>Ví dụ 1 — Euler ẩn cô lập đại số (CK 2023.2 Đ1 C6a):</strong> <code>y' = x(y + 1), y(1) = 3, h = 0.1</code>.
-        <div class="step-calc">
-          <code>yₖ₊₁ = yₖ + h·xₖ₊₁(yₖ₊₁ + 1) ⇒ (1 − h·xₖ₊₁)·yₖ₊₁ = yₖ + h·xₖ₊₁ ⇒ yₖ₊₁ = (yₖ + h·xₖ₊₁) / (1 − h·xₖ₊₁)</code><br>
-          • <code>k = 0 (x₁ = 1.1)</code>: <code>y(1.1) = (3 + 0.1·1.1) / (1 − 0.1·1.1) = 3.11 / 0.89 = <strong>3.4943820</strong></code><br>
-          • <code>k = 1 (x₂ = 1.2)</code>: <code>y(1.2) = (3.4943820 + 0.12) / 0.88 = <strong>4.1072523</strong></code>
-        </div>
-      </li>
-      <li><strong>Ví dụ 2 — Heun (Hình thang) cho hệ 2D (CK 2025.2 Đ1 C4, bước <code>k = 0</code>):</strong> <code>x' = t + x + y, y' = xy + 2x + 1</code> với <code>x(1) = 2, y(1) = −2, h = 0.1</code>.
-        <div class="step-calc">
-          • Tại <code>t₀ = 1</code>: <code>f₀ = 1 + 2 + (−2) = 1</code>, <code>g₀ = 2(−2) + 4 + 1 = 1</code><br>
-          • Dự báo: <code>x₀* = 2 + 0.1(1) = 2.1</code>, <code>y₀* = −2 + 0.1(1) = −1.9</code><br>
-          • Tại <strong><code>t₁ = 1.1</code></strong> (KHÔNG phải <code>1.0</code>!): <code>f* = 1.1 + 2.1 − 1.9 = 1.3</code>, <code>g* = 2.1(−1.9) + 4.2 + 1 = 1.21</code><br>
-          • Hiệu chỉnh: <code>x₁ = 2 + 0.05(1 + 1.3) = <strong>2.1150000</strong></code>; <code>y₁ = −2 + 0.05(1 + 1.21) = <strong>−1.8895000</strong></code>
-        </div>
-      </li>
-      <li><strong>Ví dụ 3 — RK4 bậc 2 (CK 2025.1 Đ1 C5, bước <code>k = 0</code>):</strong> <code>y'' = y'x + x − 1, y(1) = 1, y'(1) = 0, h = 0.2</code>. Đặt <code>z = y'</code> → <code>f = z, g = zx + x − 1</code>:
-        <div class="step-calc emerald">
-          • <code>k₁ = 0.2·0 = 0</code>, &nbsp; <code>l₁ = 0.2·(0·1 + 1 − 1) = 0</code><br>
-          • Tại <code>(x=1.1, y=1, z=0)</code>: <code>k₂ = 0</code>, &nbsp; <code>l₂ = 0.2·(0 + 1.1 − 1) = <strong>0.0200000</strong></code><br>
-          • Tại <code>(x=1.1, y=1, z=0.01)</code>: <code>k₃ = 0.2·0.01 = <strong>0.0020000</strong></code>, &nbsp; <code>l₃ = 0.2·(0.01·1.1 + 0.1) = <strong>0.0222000</strong></code><br>
-          • Tại <code>(x=1.2, y=1.002, z=0.0222)</code>: <code>k₄ = <strong>0.0044400</strong></code>, &nbsp; <code>l₄ = 0.2·(0.0222·1.2 + 0.2) = <strong>0.0453280</strong></code><br>
-          ⇒ <code>y(1.2) = 1 + (0+0+0.004+0.00444)/6 = <strong>1.0014067</strong></code>; &nbsp; <code>y'(1.2) = 0 + (0+0.04+0.0444+0.045328)/6 = <strong>0.0216213</strong></code>
-        </div>
-      </li>
-    </ul>
-
-    <h4>4. Dạng câu vẽ sơ đồ khối ODE (CK 2022.1 C6, 2023.2 Đ1 C6b)</h4>
-    <p>Mọi sơ đồ khối Euler / Heun / RK4 đều theo đúng 4 khối chuẩn: <strong>(1) Nhập</strong> <code>x₀, y₀, X, h, f</code> → <strong>(2) Khởi tạo &amp; in</strong> <code>(x₀, y₀)</code> → <strong>(3) Vòng lặp</strong> <code>x &lt; X ?</code> (tính <code>y*</code> hoặc <code>k₁..k₄</code>, cập nhật <code>x = x + h, y = y_new</code>, in <code>(x, y)</code>, quay lại điều kiện!) → <strong>(4) Kết thúc</strong>. Mẹo tránh lặp thừa do sai số dấu phẩy động: viết rõ <code>n = (X − x₀)/h</code> và đếm <code>i = 0 → n − 1</code>.</p>
+    <h4>6. Sơ đồ khối chuẩn đi thi (CK 2022.1 C6 &amp; CK 2023.2 Đ1 C6b)</h4>
+    <p>Nếu đề yêu cầu vẽ sơ đồ khối thuật toán Heun hoặc RK4 trên đoạn <code>[x₀; X]</code> bước <code>h</code>, chỉ cần vẽ đúng 5 khối chuẩn dưới đây (nhớ mũi tên vòng lặp quay ngược lên trên hình thoi kiểm tra <code>x &lt; X ?</code>!):</p>
+    ${SVG_ODE_FLOWCHART}
   `,
   traps: `<ul>
-    <li><strong>Bẫy 1 — Giữ nguyên <code>tₖ</code> thay vì <code>tₖ₊₁</code> ở bước hiệu chỉnh Heun (CK 2025.2 Đ1 C4)!</strong> Rất nhiều bạn thay <code>t = 1</code> vào <code>f(t, x*, y*)</code> thay vì <code>t = 1.1</code>. Nhớ: <code>y*</code> được dự báo ở <em>cuối bước</em> <code>xₖ + h</code>!</li>
-    <li><strong>Bẫy 2 — Nhân <code>h</code> HAI LẦN (hoặc quên nhân <code>h</code>) trong RK4:</strong> Có 2 quy ước trên mạng: (a) <code>kᵢ = f(…)</code> (không <code>h</code>) rồi <code>+ h/6(…)</code>, và (b) <code>kᵢ = h·f(…)</code> (có <code>h</code>, chuẩn HUST &amp; FaMI!) rồi <code>+ (…)/6</code>. Tuyệt đối không trộn 2 quy ước (sẽ sai đúng 1 hệ số <code>h</code> hoặc <code>h²</code>)!</li>
-    <li><strong>Bẫy 3 — Thay <code>xₖ</code> thay vì <code>xₖ₊₁</code> trong Euler ẩn:</strong> <code>yₖ₊₁ = yₖ + h·f(<strong>xₖ₊₁</strong>, yₖ₊₁)</code>! Dùng nhầm <code>xₖ = 1</code> thay vì <code>x₁ = 1.1</code> là sai ngay từ bước đầu.</li>
-    <li><strong>Bẫy 4 — Quên đổi Casio fx-880BTG sang Radian khi có <code>cos, sin</code>!</strong> Trong CK 2023.1 Đ2 C4 (<code>cos(y² + 2y')</code>) và CK 2022.2 Đ1 C4 (<code>cos(y + y')</code>), để Degree là đi tong toàn bộ bảng điểm!</li>
-    <li><strong>Bẫy 5 — Lẫn <code>kᵢ</code> và <code>lᵢ</code> khi tính ODE cấp 2:</strong> Luôn kiểm tra: <code>y</code> chỉ cộng với <code>k</code> (<code>y + kᵢ/2</code>), <code>z = y'</code> chỉ cộng với <code>l</code> (<code>z + lᵢ/2</code>). Và khi đề chỉ hỏi <code>y(1.2)</code> vẫn bắt buộc tính cả <code>z(1.1)</code> nếu cần đi 2 bước!</li>
-    <li><strong>Bẫy 6 — Lầm tưởng Euler ẩn đạt bậc <code>O(h²)</code>:</strong> Euler ẩn chỉ đạt <strong><code>O(h)</code></strong> (cùng bậc với Euler hiện!), nhưng hơn hẳn ở tính ổn định với phương trình cứng. Muốn bậc <code>O(h²)</code> phải dùng <strong>Heun / Hình thang</strong> hoặc RK2!</li>
+    <li><strong>Bẫy 1 — Giữ nguyên <code>tₖ</code> thay vì <code>tₖ₊₁</code> ở bước hiệu chỉnh Heun (CK 2025.2 Đ1 C4)!</strong> Rất nhiều bạn thay <code>t = 1</code> vào <code>f(t, x*, y*)</code> thay vì <code>t = 1.1</code>. Nhớ: <code>y*</code> là dự báo ở <em>cuối bước</em> <code>xₖ + h</code>!</li>
+    <li><strong>Bẫy 2 — Nhân <code>h</code> HAI LẦN (hoặc quên nhân <code>h</code>) trong RK4:</strong> Chuẩn HUST &amp; FaMI gộp sẵn <code>h</code> vào trong <code>kᵢ = h·f(…)</code>, nên bước cộng cuối chỉ là <code>+(k₁+2k₂+2k₃+k₄)/6</code> — TUYỆT ĐỐI không nhân thêm <code>h</code> ở ngoài nữa!</li>
+    <li><strong>Bẫy 3 — Thay <code>xₖ</code> thay vì <code>xₖ₊₁</code> trong Euler ẩn:</strong> Công thức đúng là <code>yₖ₊₁ = yₖ + h·f(<strong>xₖ₊₁</strong>, yₖ₊₁)</code>! Dùng nhầm <code>x₀ = 1</code> thay vì <code>x₁ = 1.1</code> là sai ngay từ bước đầu.</li>
+    <li><strong>Bẫy 4 — Quên đổi Casio fx-880BTG sang Radian khi có <code>cos, sin</code>!</strong> Trong CK 2023.1 Đ2 C4 (<code>cos(y² + 2y')</code>) và CK 2022.2 Đ1 C4 (<code>cos(y + y')</code>), để Degree là sai sạch toàn bộ bảng!</li>
+    <li><strong>Bẫy 5 — Lẫn <code>kᵢ</code> với <code>lᵢ</code> hoặc quên tính <code>z₁</code> khi làm bước 2 của ODE cấp 2:</strong> Luôn nhớ <code>y</code> chỉ ghép với <code>k</code>, <code>z = y'</code> chỉ ghép với <code>l</code>, tính xong cả cặp tầng <code>i</code> mới qua tầng <code>i+1</code>. Dù đề chỉ hỏi <code>y(1.4)</code> vẫn bắt buộc phải có <code>z(1.2)</code> để chạy bước 2!</li>
+    <li><strong>Bẫy 6 — Lầm tưởng Euler ẩn đạt bậc <code>O(h²)</code>:</strong> Nhìn bảng so sánh trên <code>y' = y</code> thấy ngay: Euler ẩn sai số cùng cỡ <strong><code>O(h)</code></strong> với Euler hiện; ưu điểm của nó là <em>tính ổn định</em> trên bài cứng! Muốn bậc <code>O(h²)</code> phải dùng <strong>Heun / Hình thang</strong>.</li>
   </ul>`,
   summaryHtml: `
     <div class="table-scroll"><table class="ppt-table full-width">
       <thead><tr><th class="left">Phương pháp</th><th>Số lần tính <code>f</code>/bước</th><th>Sai số cục bộ</th><th>Sai số toàn cục</th><th>Đặc điểm nổi bật</th></tr></thead>
       <tbody>
-        <tr><td class="left"><strong>Euler hiện</strong></td><td>1</td><td><code>O(h²)</code></td><td><code>O(h)</code></td><td>Đơn giản nhất, dễ mất ổn định</td></tr>
-        <tr><td class="left"><strong>Euler ẩn</strong></td><td>Giải PT <code>yₖ₊₁</code></td><td><code>O(h²)</code></td><td><strong><code>O(h)</code></strong></td><td>Siêu ổn định (stiff ODEs), CK 2023.2</td></tr>
-        <tr><td class="left"><strong>Heun / Hình thang</strong></td><td>2</td><td><code>O(h³)</code></td><td><strong><code>O(h²)</code></strong></td><td>Dự báo–Hiệu chỉnh, rất hay thi!</td></tr>
+        <tr><td class="left"><strong>Euler hiện</strong></td><td>1</td><td><code>O(h²)</code></td><td><code>O(h)</code></td><td>Đơn giản nhất, dễ nổ khi bài cứng</td></tr>
+        <tr><td class="left"><strong>Euler ẩn</strong></td><td>Giải PT <code>yₖ₊₁</code></td><td><code>O(h²)</code></td><td><strong><code>O(h)</code></strong></td><td>Siêu ổn định (A-stable), CK 2023.2</td></tr>
+        <tr><td class="left"><strong>Heun / Hình thang</strong></td><td>2</td><td><code>O(h³)</code></td><td><strong><code>O(h²)</code></strong></td><td>Dự báo–Hiệu chỉnh, hay thi hệ 2D!</td></tr>
         <tr><td class="left"><strong>RK4 cổ điển</strong></td><td>4</td><td><code>O(h⁵)</code></td><td><strong><code>O(h⁴)</code></strong></td><td>Chuẩn vàng độ chính xác (chia 2 <code>h</code> → ÷16!)</td></tr>
       </tbody>
     </table></div>
-    <p><strong>Quy trình 5 bước ăn trọn 2đ Cauchy ODE:</strong> (1) Chuyển máy sang <strong>Radian</strong> nếu có <code>sin/cos</code> → (2) Nếu bậc 2, ghi rõ đặt <code>z = y'</code> và điều kiện <code>(x₀, y₀, z₀)</code> → (3) Ghi rõ công thức quy ước <code>kᵢ = h·f(…)</code> trước khi thế số → (4) Lập bảng theo từng bước <code>k = 0, 1, …</code> (dùng <strong>Casio 880 <code>VARIABLE</code> + <code>f(x)/g(x)</code></strong>, lưu đủ 7 chữ số thập phân!) → (5) Kiểm tra dấu vật lý của <code>y₁ − y₀</code> với <code>h·y'(x₀)</code> (không thể ngược dấu khi bước nhỏ!).</p>`
+    <p><strong>Quy trình 5 bước ăn trọn 2đ Chương 7:</strong> (1) Chuyển máy sang <strong>Radian</strong> nếu có <code>sin/cos</code> → (2) Nếu PT bậc 2, viết rõ đặt <code>z = y'</code> và điều kiện <code>(x₀, y₀, z₀)</code> → (3) Ghi rõ công thức quy ước <code>kᵢ = h·f(…), lᵢ = h·g(…)</code> → (4) Lập bảng theo từng bước <code>k = 0, 1, …</code> (giữ 7 chữ số thập phân, tính song song từng tầng!) → (5) Soát nhanh dấu của <code>y₁ − y₀</code> với <code>h·y'(x₀)</code> (khi bước nhỏ không thể ngược dấu!).</p>`
 };
